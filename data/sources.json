@@ -1,0 +1,264 @@
+{
+ "price_pages": [
+  {
+   "clinic": "뮤즈의원 강남점",
+   "price_pages": [
+    "https://gangnam.museclinic.co.kr/ko/events?category=e24",
+    "https://gangnam.museclinic.co.kr/ko/treatments?category=c1&subcategory=c1/p2",
+    "https://gangnam.museclinic.co.kr/ko/treatments?category=c1&subcategory=c1/p6",
+    "https://gangnam.museclinic.co.kr/ko/treatments?category=c3&subcategory=c3/p15",
+    "https://gangnam.museclinic.co.kr/ko/treatments?category=c4&subcategory=c4/p23",
+    "https://gangnam.museclinic.co.kr/ko/treatments?category=c4&subcategory=c4/p24"
+   ]
+  },
+  {
+   "clinic": "블리비의원 강남역점",
+   "price_pages": [
+    "https://www.velyb.kr/community/community01.php?tb=event_multi&act=list&etc5=%EA%B0%95%EB%82%A8%EC%97%AD%EC%A0%90&langCd=KO&p=1",
+    "https://www.velyb.kr/community/community01.php?tb=event_multi&act=list&etc5=%EA%B0%95%EB%82%A8%EC%97%AD%EC%A0%90&langCd=KO&p=2",
+    "https://www.velyb.kr/community/community01.php?tb=event_multi&act=list&etc5=%EA%B0%95%EB%82%A8%EC%97%AD%EC%A0%90&langCd=KO&p=3"
+   ]
+  },
+  {
+   "clinic": "샤인빔의원 노원점",
+   "price_pages": [
+    "https://nowon.shinebeam.co.kr/index.php/price/price_view/?topId=41&categoryId=169&middleId=1700",
+    "https://nowon.shinebeam.co.kr/index.php/price/price_view/?topId=41&categoryId=169&middleId=1702",
+    "https://nowon.shinebeam.co.kr/index.php/price/price_view/?topId=41&categoryId=169&middleId=6603",
+    "https://nowon.shinebeam.co.kr/index.php/price/price_view/?topId=41&categoryId=169&middleId=6604",
+    "https://nowon.shinebeam.co.kr/index.php/price/price_view/?topId=41&categoryId=170&middleId=6059"
+   ]
+  },
+  {
+   "clinic": "닥터에버스의원 강남점",
+   "price_pages": [
+    "https://gangnam.drevers.com/event-month-botox_filler/",
+    "https://gangnam.drevers.com/event-month-collagen_renewal/",
+    "https://gangnam.drevers.com/event-month-elasticity_lifting/",
+    "https://gangnam.drevers.com/event/guerrilla/",
+    "https://gangnam.drevers.com/event/quattro-4d/"
+   ]
+  },
+  {
+   "clinic": "예쁨주의쁨의원 강남본점",
+   "price_pages": [
+    "https://sinnonhyeon.ppeum.com/selectSurgery"
+   ]
+  },
+  {
+   "clinic": "톡스앤필의원 강남본점",
+   "price_pages": [
+    "https://www.toxnfill1.com/detail.php?c=3628&i=22633",
+    "https://www.toxnfill1.com/detail.php?c=3628&i=22634",
+    "https://www.toxnfill1.com/detail.php?c=3631&i=22724",
+    "https://www.toxnfill1.com/detail.php?c=3631&i=31341",
+    "https://www.toxnfill1.com/detail.php?c=3633&i=22742",
+    "https://www.toxnfill1.com/detail.php?c=3633&i=22743",
+    "https://www.toxnfill1.com/eventServiceInfo.php?c=2833",
+    "https://www.toxnfill1.com/eventServiceInfo.php?c=4423",
+    "https://www.toxnfill1.com/eventServiceInfo.php?c=4424"
+   ]
+  },
+  {
+   "clinic": "데이뷰의원 명동 더프리미엄점",
+   "price_pages": [
+    "https://daybeauclinic11.com/branch/event.php?uid=1563",
+    "https://daybeauclinic11.com/branch/procedure_detail.php?code=G079405",
+    "https://daybeauclinic11.com/branch/procedure_detail.php?code=G191744",
+    "https://daybeauclinic11.com/branch/procedure_detail.php?code=G581000",
+    "https://daybeauclinic11.com/branch/procedure_detail.php?code=G609631",
+    "https://daybeauclinic11.com/branch/procedure_detail.php?code=G630241",
+    "https://daybeauclinic11.com/branch/procedure_detail.php?code=G957789"
+   ]
+  },
+  {
+   "clinic": "세라미크글로벌의원 명동",
+   "price_pages": [
+    "https://myeongdong.ceramiqueclinic.com/events/PROMO0023",
+    "https://myeongdong.ceramiqueclinic.com/products/pricing?category=167",
+    "https://myeongdong.ceramiqueclinic.com/products/pricing?category=172",
+    "https://myeongdong.ceramiqueclinic.com/products/pricing?category=174"
+   ]
+  },
+  {
+   "clinic": "아이디병원 피부과 신사",
+   "price_pages": [
+    "https://www.idskin.co.kr/board/idevent/view/wid/114/bid/11479/page/4"
+   ]
+  },
+  {
+   "clinic": "연세스타피부과의원 신촌",
+   "price_pages": [
+    "https://www.yonseistar.co.kr/policy/non-covered-fees"
+   ]
+  },
+  {
+   "clinic": "강서휴먼피부과의원 발산",
+   "price_pages": [
+    "https://humangs.co.kr/price.php"
+   ]
+  },
+  {
+   "clinic": "닥터스피부과의원 신사점",
+   "price_pages": [
+    "https://sinsa.doctors365.co.kr/procedure/view/1863",
+    "https://sinsa.doctors365.co.kr/procedure/view/76",
+    "https://sinsa.doctors365.co.kr/procedure/view/85",
+    "https://sinsa.doctors365.co.kr/procedure/view/86"
+   ]
+  },
+  {
+   "clinic": "리엔장성형외과의원 강남역",
+   "price_pages": [
+    "https://gangnam.lienjang.com/event"
+   ]
+  },
+  {
+   "clinic": "클래스원의원 강남역",
+   "price_pages": [
+    "https://eventive.kr/classone/2612-1/"
+   ]
+  },
+  {
+   "clinic": "청담오라클피부과의원 청담",
+   "price_pages": [
+    "https://cdoracleclinic.com/events/?bmode=view&idx=176103924&t=board"
+   ]
+  },
+  {
+   "clinic": "압구정리더스피부과의원 압구정",
+   "price_pages": [
+    "https://leaders-aj.com/bbs/content_05.html"
+   ]
+  },
+  {
+   "clinic": "미앤미의원 반포 파미에점",
+   "price_pages": [
+    "https://fs.branch.mimimi.co.kr/event/clinicView.php?c=1227&i=3460",
+    "https://fs.branch.mimimi.co.kr/event/clinicView.php?c=1235&i=3374"
+   ]
+  },
+  {
+   "clinic": "명동벤자민피부과의원 명동",
+   "price_pages": [
+    "https://benjaminclinicmd.com/bbs/content.php?co_id=nonpay",
+    "https://benjaminclinicmd.com/theme/benjamin/sub/event.php?cat=booster",
+    "https://benjaminclinicmd.com/theme/benjamin/sub/event.php?cat=lifting"
+   ]
+  },
+  {
+   "clinic": "헤브피부과의원 신사",
+   "price_pages": [
+    "https://seoul.hevclinic.com/?idx=c68fec761e26f2/c691e7a4c35cd1&view_id=6ad5d15884595z",
+    "https://seoul.hevclinic.com/?idx=c68fec761e26f2/c691e7a4c35cd1&view_id=6ad5d257ad02dz",
+    "https://seoul.hevclinic.com/?idx=c68fec761e26f2/c691e7a4c35cd1&view_id=6ad5d5a19e14fz"
+   ]
+  },
+  {
+   "clinic": "루트테마피부과의원 서초",
+   "price_pages": [
+    "http://www.themeskin.kr/07_comm/info.html"
+   ]
+  },
+  {
+   "clinic": "웰스피부과의원 압구정",
+   "price_pages": [
+    "https://www.wellsclinic.co.kr/board/event_view.php?idx=468",
+    "https://www.wellsclinic.co.kr/board/event_view.php?idx=469"
+   ]
+  },
+  {
+   "clinic": "호안의원 한남동",
+   "price_pages": [
+    "https://hoan.clinic/notice/%ec%8b%9c%ec%88%a0-%eb%b9%84%ec%9a%a9-%ec%95%88%eb%82%b4/"
+   ]
+  },
+  {
+   "clinic": "유앤아이의원 강남점",
+   "price_pages": [
+    "https://www.uni114.co.kr/event/"
+   ]
+  },
+  {
+   "clinic": "닥터쁘띠의원 홍대점",
+   "price_pages": [
+    "https://drpetithongdae.com/ko/offers/quick-skin-packages/",
+    "https://drpetithongdae.com/ko/pricing/"
+   ]
+  },
+  {
+   "clinic": "오벨피부과의원 논현동",
+   "price_pages": [
+    "https://auvelclinic.com/nonpay/"
+   ]
+  },
+  {
+   "clinic": "봄스피부과의원 서초동",
+   "price_pages": [
+    "https://www.bomsskin.com/nonpay.pdf"
+   ]
+  },
+  {
+   "clinic": "벧엘피부과의원 역삼동",
+   "price_pages": [
+    "https://bethelskin.com/hos_pay"
+   ]
+  },
+  {
+   "clinic": "리뉴미피부과의원 지점 공통 수가표",
+   "price_pages": [
+    "https://rnmeskin.com/notice/view.php?id=153&page=1"
+   ]
+  },
+  {
+   "clinic": "지유클리닉 강남본점 · 신논현역",
+   "price_pages": [
+    "https://gu.clinic/kr/treatment-reservation/rejuran-hb-plus-seoul-64094b4e2967084b5da2895b",
+    "https://gu.clinic/kr/treatment-reservation/rejuran-healer-seoul-64094b4e2967084b5da2897b",
+    "https://gu.clinic/kr/treatment-reservation/shurink-universe-seoul-64094b4f2967084b5da28b09",
+    "https://gu.clinic/kr/treatment-reservation/square-jaw-botox-seoul-64094b4e2967084b5da28913",
+    "https://gu.clinic/kr/treatment-reservation/thermage-flx-seoul-64094b4d2967084b5da28907",
+    "https://gu.clinic/kr/treatment-reservation/ulthera-seoul-64094b4d2967084b5da288fd",
+    "https://gu.clinic/kr/treatment-reservation/wrinkle-botox-seoul-64094b4f2967084b5da28a36"
+   ]
+  }
+ ],
+ "platforms": [
+  {
+   "name": "강남언니",
+   "host": "unni.app",
+   "allowed": "event pages (https://unni.app/events/<id>) and treatment search listings only",
+   "never_open": [
+    "/reviews",
+    "/community",
+    "/static"
+   ]
+  }
+ ],
+ "do_not_collect": [
+  {
+   "name": "네이버 지도·예약",
+   "why": "robots.txt disallows it"
+  },
+  {
+   "name": "밴스의원",
+   "why": "robots.txt says AI and price-collection bots are not allowed"
+  },
+  {
+   "name": "임이석테마피부과",
+   "why": "the site opts out of collection"
+  },
+  {
+   "name": "창피부과",
+   "why": "robots.txt sets Crawl-delay 3600"
+  },
+  {
+   "name": "메이퓨어",
+   "why": "bot challenge on the site; do not bypass"
+  },
+  {
+   "name": "바비톡",
+   "why": "returns 429 / no data; do not bypass"
+  }
+ ]
+}

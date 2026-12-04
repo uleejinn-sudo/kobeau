@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kobeau 코뷰</title>
+<style>
+/* Direction (unslop by @heydamir, CC BY 4.0)
+   Product: kobeau (KonnectBeauty). 서울의 시술 가격과 후기를 출처별로 모아 비교하고, 고른 병원의 가격 페이지로 보내 주는 앱. 수수료도 결제도 없다
+   Character: 가볍고, 또렷하고, 다정한
+   World: 가격표, 예약 카드, 민트 잎
+   Moments: 굵은 최저가 숫자가 놓인 병원 줄, 민트 캐릭터
+   Signature: 민트 캐릭터 (로고와 내 민트)
+   Layout: 회색 바탕 위 흰 카드, 한 줄에 한 병원, 가격은 오른쪽에 굵게 */
+:root{color-scheme:light;
+--bg:light-dark(#f2f4f5,#101314);--card:light-dark(#ffffff,#1a1e1f);--raised:light-dark(#f2f4f5,#262b2c);--raised2:light-dark(#e5e9ea,#303637);
+--line:light-dark(rgba(20,30,28,.07),rgba(235,240,239,.08));
+--ink:light-dark(#161c1b,#eef1f0);--ink2:light-dark(#4b5654,#a9b2b0);--mute:light-dark(#6f7b79,#8b9694);
+--acc:light-dark(#3dbfa6,#6fd6c1);--mint:light-dark(#8fe0cf,#6fd6c1);--mintink:#0b3b33;--wash:light-dark(#d9f4ed,#17302c);--deep:light-dark(#0c7a67,#8fe0cf);
+--warn:light-dark(#9a5800,#e9a23b);--warnbg:light-dark(#fbf3e4,#2a2113);
+--land:light-dark(#eef0ee,#1c1f1f);--water:light-dark(#b9d5ee,#1f3346);--waterhi:light-dark(#d4e6f6,#284159);--park:light-dark(#dbe8d3,#1f2a1e);
+--ease:cubic-bezier(.22,1,.36,1);--pad:max(24px,4vw)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#f8f9fa 0%,#eef0f2 45%,#e1e5e8 100%)}
+body{background:var(--bg);color:var(--ink);font:16px/24px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI","Malgun Gothic","Noto Sans KR","Hiragino Sans","PingFang SC",Roboto,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:0}
+button,a{transition:background-color .15s var(--ease),color .15s var(--ease),transform .12s var(--ease)}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 var(--pad)}
+.logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.logo svg{width:36px;height:36px}
+.hnav{display:flex;gap:4px;margin-right:auto;margin-left:28px}
+.hnav a,.bnav a{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:12px;font-size:16px;font-weight:600;color:var(--mute)}
+.hnav a .ic{display:none}
+.hnav a:hover,.hnav a[aria-current=page]{color:var(--ink)}
+.bnav{display:none}
+.lang{display:flex;align-items:center;gap:4px;height:40px;padding:0 4px 0 12px;border-radius:12px;background:var(--card);color:var(--ink2)}
+.lang select{height:40px;border:0;background:none;font-size:14px;font-weight:500;max-width:112px;padding:0 4px}
+.wrap{max-width:1280px;margin:0 auto;padding:16px var(--pad) 104px}
+#v-compare,#v-inquiries{max-width:920px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,34px);line-height:1.3;font-weight:700;letter-spacing:-.02em;margin:8px 0 0;text-wrap:balance}
+h2{font-size:22px;line-height:30px;font-weight:700;letter-spacing:-.01em;margin:0}
+.lead{margin:8px 0 0;font-size:16px;line-height:24px;color:var(--ink2);max-width:40em}
+.sub{color:var(--mute);font-size:14px;line-height:20px;margin:4px 0 0}
+
+.tabs{position:relative;display:flex;gap:24px;margin:16px calc(var(--pad)*-1);padding:0 var(--pad);overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 -1px 0 var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs[hidden]+.sbar{margin-top:20px}
+.tabs button{flex:none;height:44px;padding:0;border-radius:0;background:none;font-size:17px;font-weight:500;color:var(--mute);white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
+.sbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border-radius:24px;background:var(--wash)}
+.search{display:flex;align-items:center;gap:12px;height:56px;border-radius:16px;background:var(--card);padding:0 16px;color:var(--mute)}
+.search:focus-within{outline:2px solid var(--acc)}
+.search input{flex:1;border:0;background:none;outline:none;font-size:17px;font-weight:500;color:var(--ink);height:100%}
+.sbar .search,.sq{grid-column:1/-1}
+.sbar select{height:48px;border:0;border-radius:12px;background:var(--card);padding:0 12px;font-size:15px;font-weight:500;width:100%}
+.sq{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:20px}
+.sq::-webkit-scrollbar{display:none}
+.sq button{flex:none;height:32px;padding:0 12px;border-radius:16px;background:color-mix(in srgb,var(--card) 40%,transparent);box-shadow:inset 0 0 0 1.5px var(--card);font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.sq button:hover{background:var(--card);color:var(--ink)}
+.chk{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-height:32px;padding:0 4px;font-size:15px;font-weight:500;color:var(--ink2)}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.golink{display:inline-flex;align-items:center;gap:4px;min-height:40px;margin-top:8px;font-size:15px;font-weight:600;color:var(--deep)}
+.golink:hover{text-decoration:underline}
+#clRes .rw{display:grid;gap:12px}#clRes .ext{margin-top:0}#clRes .svh h2{font-size:18px}
+.sorts{display:flex;gap:4px;margin-top:12px;padding:4px;border-radius:16px;background:var(--raised2)}
+.sorts button{flex:1;min-height:40px;padding:4px;border-radius:12px;background:none;font-size:15px;line-height:18px;font-weight:600;color:var(--mute)}
+.sorts button:hover{color:var(--ink)}
+.sorts button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+
+.sv{margin-top:12px;border-radius:24px;background:var(--card);padding:24px}
+.svh{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px 24px}
+.svm{font-size:15px;line-height:30px;font-weight:700;color:var(--deep);white-space:nowrap}
+.ext{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ext a{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:16px;background:var(--raised);font-size:13px;font-weight:500;color:var(--ink2)}
+.ext a:hover{background:var(--raised2);color:var(--ink)}
+.rws{list-style:none;margin:16px 0 0;padding:0}
+.rw{padding:16px 0;border-top:1px solid var(--line)}
+.rl{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:4px 12px;align-items:center;margin:-8px -12px;padding:8px 12px;border-radius:16px}
+.rl:hover{background:var(--raised)}
+.rl>.ic{color:var(--mute)}
+.rn>b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:17px;line-height:24px;font-weight:600}
+.rn>span,.rp>span{display:block;font-size:13px;line-height:20px;color:var(--mute)}
+.rn>.rt{font-size:14px;color:var(--ink2);margin-top:2px}
+.rt b{font-weight:700;color:var(--ink)}
+.tagm{font-size:12px;line-height:20px;padding:0 8px;border-radius:6px;background:var(--wash);color:var(--deep);font-weight:700;white-space:nowrap}
+.rp{text-align:right}
+.rp>b{display:block;font-size:21px;line-height:28px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.rp>.src{color:var(--deep);font-weight:600}
+.ra{display:flex;gap:8px;margin-top:16px}
+.ropt{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ropt button{height:36px;padding:0 12px;border-radius:18px;background:var(--raised);font-size:14px;font-weight:600;color:var(--ink2)}
+.ropt button[aria-pressed=true]{background:var(--mint);color:var(--mintink)}
+.ropt .num{font-weight:500;opacity:.7}
+.rb{font-size:13px;font-weight:500;color:var(--mute)}
+.rpl{display:grid;gap:8px;margin-top:12px}
+@media(min-width:700px){.rpl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rpl a{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:0 8px;padding:12px 16px;border-radius:16px;background:var(--raised)}
+.rpl a:hover{background:var(--raised2)}
+.rpl a.best{background:var(--wash)}
+.rpl span{font-size:14px;font-weight:600;color:var(--ink2)}
+.rpl a.best span{color:var(--deep)}
+.rpl b{font-size:18px;line-height:26px;font-weight:700;white-space:nowrap}
+.rpl small{grid-column:1/-1;font-size:12px;line-height:18px;color:var(--mute)}
+.rpl .ic{grid-row:1;grid-column:3;color:var(--mute)}
+.svh h2 .tagm{margin-left:8px;vertical-align:3px}
+.svf{display:grid;gap:8px;font-size:13px;color:var(--mute)}
+.svf .btn2{width:100%;height:48px}
+.none{color:var(--mute);margin:48px 0;text-align:center}
+.ix{list-style:none;margin:8px -12px -8px;padding:0}
+.ix button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 18px;min-height:64px;align-items:center;gap:12px;padding:12px;border-radius:16px;background:none;text-align:left}
+.ix button:hover{background:var(--raised)}
+.ix b{display:block;font-size:17px;line-height:24px;font-weight:600}
+.ix span span{display:block;font-size:13px;line-height:20px;color:var(--mute)}
+.ix .ixp{font-size:16px;font-weight:700;white-space:nowrap}
+.ix.rkd button{grid-template-columns:24px minmax(0,1fr) auto 18px}
+.rk{font-style:normal;font-size:17px;font-weight:700;color:var(--deep);text-align:center}
+.tagn{font-size:12px;line-height:20px;padding:0 8px;border-radius:6px;background:var(--raised);color:var(--ink2);font-weight:600;white-space:nowrap}
+.ix .ic{color:var(--mute)}
+@media(max-width:600px){.ix button{grid-template-columns:minmax(0,1fr) auto}.ix.rkd button{grid-template-columns:24px minmax(0,1fr) auto}.ix button>.ic{display:none}.ix span span{white-space:nowrap}}
+@media(max-width:350px){.sbar{grid-template-columns:minmax(0,1fr)}.sbar .search,.sq{grid-column:auto}}
+@media(max-width:340px){.ix.rkd button{grid-template-columns:minmax(0,1fr) auto}.ix .rk{display:none}.ix b{font-size:16px}.ix .ixp{font-size:15px}}
+.back{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 12px 0 8px;margin:12px 0 0 -8px;border-radius:12px;background:none;font-size:15px;font-weight:600;color:var(--ink2)}
+.back:hover{background:var(--raised2);color:var(--ink)}
+.back .ic{transform:rotate(180deg)}
+
+.btn1,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:600;white-space:nowrap}
+.btn1{background:var(--mint);color:var(--mintink)}
+.btn1:hover{background:color-mix(in srgb,var(--mint) 88%,var(--mintink))}
+.btn2{background:var(--raised);color:var(--ink2)}
+.btn2:hover{background:var(--raised2);color:var(--ink)}
+.btn1:disabled,.btn2:disabled{background:var(--raised);color:var(--mute);cursor:default;transform:none}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+.iq{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.iq li{border-radius:24px;background:var(--card);padding:24px}
+.iqh{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.iqh b{display:block;font-weight:700;font-size:18px;line-height:26px}
+.iqh span{font-size:14px;color:var(--mute)}
+
+.empty{color:var(--mute);font-size:14px;margin:0;padding:4px 0}
+.pl{display:grid;gap:12px;max-width:720px;margin:0 auto}
+.pl>*{min-width:0}
+@media(min-width:1000px){.pl{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px 24px}.pla{grid-area:1/1}.plb{grid-area:2/1}.pl>.mapbox{grid-area:1/2/3/3;align-self:start;position:sticky;top:16px}.pl .fig{height:min(560px,calc(100vh - 120px))}}
+.trip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.trip>:last-child{grid-column:1/-1}
+@media(min-width:600px){.trip{grid-template-columns:repeat(3,minmax(0,1fr))}.trip>:last-child{grid-column:auto}}
+.tile{display:block;min-width:0;border-radius:16px;background:var(--card);padding:12px 16px}
+.tile>span:first-child{display:block;font-size:13px;line-height:20px;color:var(--mute)}
+.tile input,.tile select{display:block;width:100%;height:28px;border:0;padding:0;background:none;font-size:16px;font-weight:600}
+.step{display:flex;align-items:center;justify-content:space-between;height:28px}
+.step button{width:28px;height:28px;border-radius:50%;background:var(--raised);display:grid;place-items:center;color:var(--ink2)}
+.step button:hover{background:var(--raised2)}
+.step .ic{width:16px;height:16px}
+.step b{font-weight:600;font-size:16px;white-space:nowrap}
+.pla .sum2{margin-top:8px;border-radius:16px;padding:16px 20px}
+.sum2 small{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:13px;line-height:20px;font-weight:600;color:var(--warn)}
+.sum2 small .ic{width:16px;height:16px}
+.dtabs{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:8px;margin-top:8px}
+.dtabs button{position:relative;height:56px;border-radius:16px;background:var(--card);padding:0 2px;color:var(--ink2);overflow:hidden}
+.dtabs b{display:block;font-size:14px;line-height:20px;font-weight:700;white-space:nowrap}
+.dtabs span{display:block;font-size:12px;line-height:16px;color:var(--mute);white-space:nowrap}
+.dtabs i{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.dtabs button[aria-pressed=true]{background:var(--mint);color:var(--mintink)}
+.dtabs button[aria-pressed=true] span{color:var(--mintink)}
+.dtabs button[aria-pressed=true] i{background:var(--mintink)}
+.day{border-radius:24px;background:var(--card);padding:20px 24px;margin-top:12px}
+#daysList>.day:first-child{margin-top:0}
+.dayh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.dayh h3{font-size:18px;line-height:26px;font-weight:700;margin:0}
+.dayh h3 span{margin-left:8px;font-weight:500;font-size:14px;color:var(--mute)}
+.dayh>b{font-size:15px;font-weight:700;white-space:nowrap}
+.day>.empty{margin:-8px 0 12px}
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{position:relative;padding:0 0 20px 44px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:13px;top:28px;bottom:-8px;width:2px;border-radius:1px;background:var(--raised2)}
+.tl>li:last-child::before{display:none}
+.no{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--mintink);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700}
+.ad .no{top:8px;background:var(--raised);color:var(--mute)}
+.ad .no .ic{width:16px;height:16px}
+.sth{display:flex;align-items:center;gap:8px;min-height:28px}
+.sth select{height:28px;border:0;border-radius:8px;background:var(--raised);padding:0 4px 0 8px;font-size:14px;font-weight:600}
+.sth .icb{margin:-4px -8px -4px auto}
+.stn{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:8px}
+.stn b{font-size:17px;line-height:24px;font-weight:700}
+.stn .num{font-size:16px;font-weight:700;white-space:nowrap}
+.stp{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:14px;line-height:20px;color:var(--ink2)}
+.stp .ic{width:16px;height:16px;color:var(--mute)}
+.stm{font-size:13px;line-height:20px;color:var(--mute)}
+.warn{list-style:none;margin:8px 0 0;padding:8px 12px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:13px;line-height:20px}
+.mvt{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;line-height:20px;color:var(--mute)}
+.mvt .ic{width:16px;height:16px}
+.plb>.acts>.btn2{background:var(--card)}
+.sheet{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100%);max-width:100%;height:min(720px,88dvh);max-height:none;border-radius:24px;overflow:hidden}
+.sheet[open]{display:flex;flex-direction:column}
+.sheet::backdrop{background:rgba(10,16,15,.45)}
+.shh{display:flex;align-items:center;gap:8px;padding:16px 16px 8px 24px}
+.shh b{flex:1;min-width:0;font-size:18px;line-height:26px;font-weight:700}
+.shh #pkBack{margin-left:-12px}
+#pkBack .ic{transform:rotate(180deg)}
+.shb{flex:1;overflow:auto;padding:8px 16px 24px;overscroll-behavior:contain}
+.shb .chips{margin:12px 0 0}
+.shb .sv{padding:16px 20px}
+.shb .none{margin:32px 0}
+.pkm{margin:0 8px}
+.ix b .tagm{display:inline-block;margin-left:8px;font-size:12px;color:var(--deep);vertical-align:2px}
+@media(max-width:600px){.sheet{width:100%;margin:auto 0 0;border-radius:24px 24px 0 0}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.chip{height:36px;padding:0 16px;border-radius:18px;background:var(--card);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--ink2)}
+.rec .chip{background:var(--raised)}
+.chip:hover{color:var(--ink)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chips .chip[aria-pressed=true]{background:var(--mint);color:var(--mintink)}
+.mapbox{border-radius:24px;overflow:hidden;background:var(--card)}
+.fig{position:relative;height:clamp(240px,60vw,360px);background:var(--land)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:inherit;paint-order:stroke;stroke:var(--land);stroke-width:4px}
+.fig .n{paint-order:normal;stroke:none;font-weight:700;font-variant-numeric:tabular-nums}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:16px 20px;font-size:14px;color:var(--ink2)}
+.cap b{color:var(--ink);font-weight:600}
+.cap span{display:inline-flex;align-items:center;gap:8px}
+.pr{white-space:nowrap}
+.icb{width:36px;height:36px;border-radius:10px;background:none;color:var(--mute);display:grid;place-items:center;flex:none}
+.icb:hover{background:var(--raised);color:var(--ink)}
+.warn li{display:flex;gap:8px;align-items:flex-start}
+.warn li .ic{margin-top:3px;width:14px;height:14px}
+.rec{border-radius:24px;background:var(--card);padding:24px;margin-top:12px}
+.rec h3{font-size:18px;font-weight:700;margin:0 0 4px}
+.rec p{margin:0 0 4px;font-size:14px;color:var(--ink2)}
+.msg{font-size:13px;color:var(--ink2)}
+.note{font-size:13px;line-height:20px;color:var(--mute);margin:32px 0 0;max-width:60em}
+
+.mintbtn{position:fixed;right:max(12px,calc(var(--pad) - 8px));bottom:24px;z-index:6;width:56px;height:56px;border-radius:50%;background:var(--card);box-shadow:0 4px 16px rgba(20,30,28,.16);display:grid;place-items:center;padding:0}
+.mintbtn svg{width:44px;height:44px}
+.mintbtn .say{position:absolute;right:0;bottom:calc(100% + 8px);height:28px;padding:0 12px;border-radius:14px;background:var(--ink);color:var(--card);font-size:13px;line-height:28px;font-weight:700;white-space:nowrap}
+.mintbtn .say{transition:opacity .2s var(--ease)}
+.scrolled .mintbtn .say{opacity:0}
+@media(max-width:600px){.mintbtn{width:48px;height:48px}.mintbtn svg{width:38px;height:38px}.mintbtn .say::after{right:18px}}
+.mintbtn .say::after{content:"";position:absolute;right:22px;top:100%;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.sheet.auto{height:fit-content;max-height:88dvh}
+select{display:none!important}
+.selb{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;text-align:left;color:var(--ink);background:none}
+.selb span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.selb .ic{flex:none;width:16px;height:16px;transform:rotate(90deg);color:var(--mute)}
+.sbar .selb{height:48px;border-radius:12px;background:var(--card);padding:0 12px 0 16px;font-size:15px;font-weight:500;width:100%}
+.lang .selb{height:40px;font-size:14px;font-weight:500;max-width:112px;padding:0 4px;gap:4px}
+.tile .selb{width:100%;height:28px;padding:0;font-size:16px;font-weight:600}
+.sth .selb{height:28px;border-radius:8px;background:var(--raised);padding:0 4px 0 8px;font-size:14px;font-weight:600;gap:2px}
+.optl{display:grid;gap:4px}
+.optl button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 16px;border-radius:16px;background:none;font-size:16px;font-weight:500;text-align:left;color:var(--ink)}
+.optl button:hover{background:var(--raised)}
+.optl button[aria-checked=true]{background:var(--wash);color:var(--deep);font-weight:700}
+.optl .ic{flex:none;color:var(--deep)}
+.optl.g{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.optl.g button{justify-content:center;min-height:48px;padding:0;border-radius:12px;background:var(--card);font-size:15px;font-weight:600}
+.optl.g button[aria-checked=true]{background:var(--mint);color:var(--mintink)}
+.auto .shb{padding-top:0}
+.aut{margin:16px 0 0;padding:12px 16px;border-radius:16px;background:var(--card);font-size:15px;line-height:22px;font-weight:600;text-wrap:balance}
+:lang(ko){word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:600px){.aut{font-size:14px}.wrap{padding-bottom:152px}}
+.auto .chips{margin:12px 0 16px}
+.auto .btn1{width:100%;height:52px;margin-top:16px;border-radius:16px;font-size:16px}
+.auto .msg{margin:8px 8px 0;min-height:20px;color:var(--warn)}
+#pnote{margin:8px 4px 0;color:var(--deep);font-weight:600}
+.sum2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-top:16px;border-radius:24px;background:var(--wash);padding:20px 24px}
+.sum2 span{font-size:15px;font-weight:600;color:var(--deep)}
+.sum2 b{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em}
+.sum2.w{background:var(--warnbg)}.sum2.w span{color:var(--warn)}
+.iqh>.iqp{font-size:20px;white-space:nowrap}
+.iq .acts{margin-top:16px}.iq .icb{margin-left:auto}
+.pop svg{animation:jig .6s var(--ease)}
+@keyframes jig{12%{transform:translateX(-3px) rotate(-6deg)}26%{transform:translateX(3px) rotate(6deg)}40%{transform:translateX(-3px) rotate(-5deg)}54%{transform:translateX(2px) rotate(4deg)}68%{transform:translateX(-2px) rotate(-2deg)}82%{transform:translateX(1px) rotate(1deg)}}
+.mintbtn .tw{transform-box:fill-box;transform-origin:center;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,55%,100%{transform:scale(1) rotate(0)}70%{transform:scale(1.5) rotate(45deg)}85%{transform:scale(.5) rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){.pop svg,.mintbtn .tw{animation:none}button:active{transform:none}}
+
+@media(max-width:999px){.hnav{display:none}body{padding-bottom:64px}
+ .bnav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);height:64px;background:var(--card);border-top:1px solid var(--line)}
+ .bnav a{flex-direction:column;justify-content:center;gap:2px;height:auto;border-radius:0;font-size:12px;line-height:16px;font-weight:500;color:var(--mute);text-align:center;padding:0 4px}
+ .bnav a .ic{width:24px;height:24px}
+ .bnav a[aria-current=page]{color:var(--ink)}
+ .mintbtn{bottom:80px}}
+@media(max-width:600px){:root{--pad:20px}
+ .sv,.card,.rec,.iq li{padding:20px}.day{padding:16px 20px}
+ .ra>button{flex:1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><path d="M7.5 7.5h.01"/></symbol>
+  <symbol id="i-derm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-ps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></symbol>
+  <symbol id="i-color" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 21 9.8C21 6 17 3 12 3z"/><path d="M7.5 11h.01M10.5 7.5h.01M15 7.8h.01"/></symbol>
+  <symbol id="i-hair" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+  <symbol id="i-makeup" viewBox="0 0 24 24"><path d="M18.4 2.6a2 2 0 0 1 3 3L10 17l-4 1 1-4z"/><path d="M4 21h16"/></symbol>
+  <symbol id="i-nail" viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="logo" href="#compare" aria-label="kobeau" id="logo"></a>
+  <nav class="hnav" id="hnav" aria-label="menu"></nav>
+  <label class="lang"><svg class="ic"><use href="#i-globe"/></svg><select id="lang" aria-label="Language"></select></label>
+</header>
+
+<main class="wrap">
+  <section id="v-compare">
+    <h1 data-t="cH"></h1>
+    <p class="lead" data-t="cP"></p>
+    <div class="tabs" id="htabs" role="group" data-ta="category"></div>
+    <div class="sbar">
+      <label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="hq" type="search" data-tp="qPh"></label>
+      <select id="area"></select>
+      <select id="budget"></select>
+      <div class="sq" id="sq"></div>
+    </div>
+    <div class="sorts" id="sorts" role="group"></div>
+    <a class="golink" id="realLink" href="#clinics"></a>
+    <div id="res"></div>
+    <p class="note" data-t="note2"></p>
+  </section>
+
+  <section id="v-clinics" hidden>
+    <h2 data-t="clH"></h2>
+    <p class="sub" id="clSub"></p>
+    <div class="sbar" style="margin-top:16px">
+      <label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="cq" type="search" data-tp="clQ"></label>
+      <select id="cgu"></select>
+      <select id="cf"></select>
+      <label class="chk"><input type="checkbox" id="csp"><span data-t="spOnly"></span></label>
+    </div>
+    <div id="clRes"></div>
+  </section>
+
+  <section id="v-inquiries" hidden>
+    <h2 data-t="inquiries"></h2>
+    <p class="sub" data-t="inqSub"></p>
+    <div id="inqList"></div>
+  </section>
+
+  <section id="v-planner" hidden>
+    <div class="pl">
+      <div class="pla">
+        <h2 data-t="planH"></h2>
+        <p class="sub" id="range"></p>
+        <div class="trip">
+          <label class="tile" for="start"><span data-t="first"></span><input type="date" id="start"></label>
+          <div class="tile"><span data-t="period"></span><span class="step"><button id="dm" aria-label="-"><svg class="ic"><use href="#i-minus"/></svg></button><b id="nd" class="num"></b><button id="dp" aria-label="+"><svg class="ic"><use href="#i-plus"/></svg></button></span></div>
+          <label class="tile" for="budget2"><span data-t="budget"></span><select id="budget2"></select></label>
+        </div>
+        <div class="sum2" id="sum"></div>
+        <p class="sub" id="pnote" role="status" hidden></p>
+        <div class="dtabs" id="dtabs" role="group"></div>
+      </div>
+      <div class="mapbox">
+        <div class="fig"><svg id="svg" role="img" aria-label="Seoul map"></svg></div>
+        <div class="cap" id="cap"></div>
+      </div>
+      <div class="plb">
+        <div id="daysList"></div>
+        <div class="acts" style="margin-top:16px"><button class="btn2" id="copy"><svg class="ic"><use href="#i-copy"/></svg><span data-t="copy"></span></button><button class="btn2" id="clear"><svg class="ic"><use href="#i-trash"/></svg><span data-t="clear"></span></button><button class="btn2" id="undo" hidden><svg class="ic"><use href="#i-undo"/></svg><span data-t="undo"></span></button><span class="msg" id="cmsg" role="status"></span></div>
+      </div>
+    </div>
+  </section>
+  <dialog class="sheet auto" id="autoSheet" aria-labelledby="auT">
+    <div class="shh"><b id="auT" data-t="recoH"></b><button class="icb" id="auX"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="shb">
+      <p class="sub pkm" data-t="recoP"></p>
+      <p class="aut num" id="auTrip"></p>
+      <div class="chips" id="concerns"></div>
+      <p class="sub pkm" id="auRep" hidden></p>
+      <button class="btn1" id="auto" data-t="recoBtn"></button>
+      <p class="msg" id="amsg" role="status"></p>
+    </div>
+  </dialog>
+  <dialog class="sheet auto" id="optSheet" aria-labelledby="opT">
+    <div class="shh"><b id="opT"></b><button class="icb" id="opX"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="shb"><div class="optl" id="opL" role="radiogroup" aria-labelledby="opT"></div></div>
+  </dialog>
+  <dialog class="sheet" id="sheet" aria-labelledby="pkT">
+    <div class="shh"><button class="icb" id="pkBack" hidden><svg class="ic"><use href="#i-chev"/></svg></button><b id="pkT"></b><button class="icb" id="pkX"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="shb" id="pkScroll">
+      <div id="pkTop"><label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="pq" type="search" data-tp="pkQ"></label><div class="chips" id="pkCats"></div></div>
+      <div id="pkBody"></div>
+    </div>
+  </dialog>
+</main>
+<nav class="bnav" id="bnav" aria-label="menu"></nav>
+<button class="mintbtn" id="mintBtn"></button>
+
+<script>/*CLINICS*/</script>
+<script>/*PRICES*/</script>
+<script>/*I18N*/</script>
+<script>
+{
+const {LANGS,I,D:DD}=window.KB;
+const CATK=['laser','lift','acne','inj','care','ps'],CATC=['#d9797f','#7a68c4','#c98a3d','#4a7bd0','#6b8f3a','#6f7b91'];
+const P=[[1,'laser',0,30,8,20],[2,'laser',1,30,8,20],[3,'laser',7,30,3,15],[4,'lift',0,60,60,180],[5,'lift',1,60,80,300],[6,'lift',5,60,100,300],[7,'acne',1,45,5,15],[8,'acne',5,60,20,60],[9,'inj',0,20,3,15],[10,'inj',2,30,20,60],[11,'care',2,40,20,50],[12,'care',0,40,5,12],
+ [17,'lift',0,40,15,45],[18,'lift',0,40,30,90],[19,'lift',0,30,5,25],[20,'lift',0,30,5,25],[21,'lift',0,40,20,60],[22,'care',2,30,20,50],[23,'acne',2,45,15,40],[24,'inj',0,20,10,30],[25,'lift',0,40,20,60],[26,'lift',0,45,60,150],[27,'care',0,30,3,10],
+ [13,'ps',7,60,80,200],[14,'ps',7,90,150,300],[15,'ps',10,120,300,600],[16,'ps',7,90,150,350]].map(([id,c,dt,m,lo,hi])=>({id,c,dt,m,lo,hi}));
+const AE={'강남역':'Gangnam Stn','신논현':'Sinnonhyeon','압구정':'Apgujeong','청담':'Cheongdam','신사':'Sinsa','명동':'Myeongdong','을지로':'Euljiro','홍대':'Hongdae','연남':'Yeonnam','여의도':'Yeouido','잠실':'Jamsil','성수':'Seongsu'};
+const C=[
+ [1,'결 피부과의원','Gyeol Dermatology','강남역',127.0276,37.4985,'ko en zh',3,0,[1,2,4,17,9,10,11,12]],
+ [2,'맑음 피부과','Malgeum Dermatology','신논현',127.0250,37.5045,'ko en ja',2,1,[1,3,7,8,9,12]],
+ [3,'서울라온 피부과','Seoul Raon Dermatology','압구정',127.0285,37.5255,'ko en zh ja',4,0,[4,5,6,17,18,9,10,11]],
+ [4,'청담 리프 피부과','Cheongdam Leaf Dermatology','청담',127.0470,37.5240,'ko en zh ru',3,0,[4,5,6,17,18,10,11]],
+ [5,'가로수 담 피부과','Garosu Dam Dermatology','신사',127.0228,37.5190,'ko en ja',2,0,[1,2,3,9,11,12]],
+ [6,'명동 하루 피부과','Myeongdong Haru Dermatology','명동',126.9858,37.5630,'ko en ja zh vi',2,1,[1,2,3,7,9,12]],
+ [7,'을지 빛 피부과','Euljiro Bit Dermatology','을지로',126.9930,37.5665,'ko en zh',1,0,[1,7,8,11,12]],
+ [8,'홍대 소담 피부과','Hongdae Sodam Dermatology','홍대',126.9240,37.5565,'ko en ja',2,1,[1,3,7,8,9,12]],
+ [9,'연남 결 의원','Yeonnam Gyeol Clinic','연남',126.9260,37.5625,'ko en',1,0,[2,9,10,11,12]],
+ [10,'여의 맑은 피부과','Yeoui Malgeun Dermatology','여의도',126.9245,37.5215,'ko en',2,0,[1,4,17,7,8,9]],
+ [11,'잠실 온 피부과','Jamsil On Dermatology','잠실',127.1000,37.5135,'ko en zh',3,0,[1,4,5,17,18,9,10,12]],
+ [12,'성수 숲 피부과','Seongsu Forest Dermatology','성수',127.0560,37.5445,'ko en ja',2,0,[2,3,7,8,11,12]],
+ [13,'강남 새결 피부과','Gangnam Saegyeol Dermatology','강남역',127.0310,37.4960,'ko en zh ja',5,0,[4,5,6,17,18,8,10,11]],
+ [14,'압구정 윤슬 피부과','Apgujeong Yunseul Dermatology','압구정',127.0390,37.5250,'ko en zh',2,0,[1,2,18,9,10,12]],
+ [15,'선 성형외과','Seon Plastic Surgery','압구정',127.0335,37.5225,'ko en zh ja',4,0,[13,14,15,16]],
+ [16,'온새미 성형외과','Onsaemi Plastic Surgery','신사',127.0195,37.5160,'ko en zh',3,0,[13,14,16]],
+ [17,'강남 다온 성형외과','Gangnam Daon Plastic Surgery','강남역',127.0245,37.5005,'ko en ja ru',5,0,[13,15,16]],
+ [18,'청담 이음 성형외과','Cheongdam Ieum Plastic Surgery','청담',127.0505,37.5210,'ko en zh vi',2,0,[13,14,15]]
+].map(([id,n,ne,a,x,y,l,doc,sun,o])=>({id,n,ne,a,x,y,l:l.split(' '),doc,sun:!!sun,o,k:id>14?'ps':'derm'}));
+const EX={19:[1,2,5,6,8,10,12,14],20:[1,2,6,8,9,11],21:[3,4,5,13,14],22:[1,3,4,9,13,14],23:[2,7,8,10,12],24:[1,5,6,9,11,14],25:[3,4,11,13],26:[3,4,13],27:[2,5,6,7,8,12]};
+for(const k in EX)EX[k].forEach(id=>C.find(c=>c.id===id).o.push(+k));
+const SV=[['c1','color'],['h1','hair'],['h2','hair'],['m1','makeup'],['m2','makeup'],['n1','nail'],['n2','nail']].map(([id,k])=>({id,k}));
+const BP=[
+ [101,'color','톤앤결 컬러 스튜디오','Tone & Gyeol Color Studio','명동',{c1:6}],[102,'color','웜쿨 랩','Warm Cool Lab','강남역',{c1:8}],[103,'color','오후의 팔레트','Afternoon Palette','홍대',{c1:5}],
+ [104,'hair','살롱 물결','Salon Mulgyeol','청담',{h1:11,h2:6}],[105,'hair','헤어 온도','Hair Ondo','강남역',{h1:4,h2:3}],[106,'hair','결 헤어 라운지','Gyeol Hair Lounge','압구정',{h1:9,h2:5}],
+ [107,'makeup','메이크업 룸 소서','Makeup Room Soseo','청담',{m1:9,m2:12}],[108,'makeup','아침빛 메이크업','Achimbit Makeup','신사',{m1:10}],[109,'makeup','담 메이크업 스튜디오','Dam Makeup Studio','명동',{m1:9,m2:11}],
+ [110,'nail','네일 조각','Nail Jogak','신사',{n1:4,n2:2}],[111,'nail','손끝 스튜디오','Sonkkeut Studio','강남역',{n1:3,n2:1.5}],[112,'nail','달빛 네일','Dalbit Nail','홍대',{n1:5}]
+].map(([id,k,n,ne,a,sv])=>({id,k,n,ne,a,sv}));
+const HC=[['derm','derm'],['ps','ps'],['hair','hair'],['makeup','makeup'],['nail','nail'],['color','color'],['studio','cam']];
+const LN={ko:'한국어',en:'EN',ja:'日本語',zh:'中文',ru:'RU',vi:'VI'},LKO={en:'영어',zh:'중국어',ja:'일본어',ru:'러시아어',vi:'베트남어'};
+const AL={1:'피코|피코슈어|피코웨이|토닝|레이저토닝|pico|기미|잡티',2:'아이피엘|ipl|홍조',3:'점빼기|점제거|검버섯|mole',4:'울쎄라|울쎄라피|ulthera|ultherapy|하이푸|hifu|리프팅|lifting|ウルセラ|超声刀',5:'써마지|서마지|thermage|고주파|rf|리프팅|lifting|サーマジ|热玛吉',6:'실리프팅|민트실|thread',7:'여드름|압출|acne',8:'프락셀|프락셔널|fraxel|흉터|모공',9:'보톡스|botox|주름|사각턱|ボトックス|肉毒',10:'필러|filler|쥬비덤|레스틸렌|입술|juvederm|restylane|ヒアルロン',11:'리쥬란|연어주사|스킨부스터|rejuran|skinbooster|リジュラン|丽珠兰',12:'아쿠아필|aqua|모공',13:'쌍꺼풀|쌍수|eyelid',14:'눈밑지|눈밑',15:'코성형|코수술|rhinoplasty|nose',16:'지방이식|fat',17:'온다|온다리프팅|onda|オンダ|리프팅|lifting',18:'세르프|써프|xerf|serf|리프팅|lifting',19:'슈링크|shurink|하이푸|hifu|리프팅|lifting|シュリンク',20:'인모드|inmode|리프팅|lifting',21:'올리지오|oligio|리프팅|lifting',22:'쥬베룩|juvelook|스킨부스터|skinbooster',23:'포텐자|potenza|mts|마이크로니들|여드름|흉터',24:'스킨보톡스|skinbotox|더모톡신|모공',25:'티타늄|titanium',26:'소프웨이브|sofwave|리프팅|lifting',27:'ldm|엘디엠|물방울|진정'};
+const TOPN={derm:['울쎄라','써마지','리쥬란 힐러','슈링크 유니버스','온다 리프팅','세르프','보톡스','쥬베룩','피코토닝','포텐자','올리지오','인모드','래디어스'],ps:['쌍꺼풀 수술(매몰)','코 성형','눈밑 지방 재배치','눈매교정','앞트임','안면윤곽 3종','지방흡입 (복부)','얼굴 지방 이식','입꼬리 수술','안면거상'],hair:['커트','일반 펌','디지털 펌','전체 염색','탈색','볼륨 매직','뿌리 염색','헤드스파','허쉬컷','아이돌 헤어 스타일링'],makeup:['데일리 메이크업','아이돌 메이크업','웨딩 메이크업','헤어·메이크업 세트','촬영 메이크업','프로필 촬영 메이크업','속눈썹 펌','속눈썹 연장','메이크업 레슨','남성 메이크업']},SQ={derm:[['울쎄라','Ultherapy'],['써마지','Thermage'],['리쥬란','Rejuran'],['온다리프팅','Onda'],['세르프','Xerf'],['보톡스','Botox']],
+ ps:[['쌍꺼풀','Double eyelid'],['코성형','Rhinoplasty'],['눈밑지','Under-eye'],['입꼬리','Mouth corner'],['안면윤곽','Contouring'],['지방흡입','Liposuction']],
+ hair:[['커트','Cut'],['펌','Perm'],['염색','Color'],['탈색','Bleach'],['헤드스파','Head spa'],['허쉬컷','Hush cut']],
+ makeup:[['아이돌','Idol'],['웨딩','Wedding'],['헤메','Hair and makeup'],['프로필','Profile'],['속눈썹펌','Lash lift'],['레슨','Lesson']],
+ nail:[['젤네일','Gel'],['페디','Pedicure'],['아트','Art'],['연장','Extensions'],['제거','Removal'],['손케어','Manicure']],
+ color:[['퍼스널컬러','Personal color'],['골격','Body frame'],['이미지','Consulting'],['웜톤','Color analysis'],['쿨톤','Makeup'],['톤진단','Image']],
+ studio:[['프로필','Profile'],['증명사진','ID photo'],['아이돌 컨셉','Idol concept'],['한복','Hanbok'],['바디프로필','Body profile'],['웨딩 스냅','Wedding snap']]};
+const MC=[['#a6ecd6','#79d2ea'],['#a9d4fb','#c9bdf7'],['#ffd3b8','#ffb3c9'],['#f7e79f','#a6e6c6'],['#d8cbf9','#f7bfdc']];
+const CONC=[[1,2,3],[4,5,6],[7,8],[9,10],[11,12]];
+const BUD=[0,10,30,50,100,200,300,500];
+const RIVER=[[126.86,37.572],[126.89,37.556],[126.915,37.545],[126.94,37.536],[126.965,37.522],[126.99,37.514],[127.015,37.528],[127.035,37.535],[127.06,37.535],[127.085,37.521],[127.105,37.523],[127.14,37.54]];
+
+const t0=new Date();
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const nl=(navigator.language||'ko').slice(0,2);
+const DEF={lang:LANGS.some(l=>l[0]===nl)?nl:'en',N:5,start:ymd(new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+10)),sel:3,cat:'all',q:'',addDay:1,concerns:[1,0],uid:6,hc:'derm',hq:'',area:'all',budget:0,sort:'low',open:null,inq:[],mint:{c:0,f:0,a:0},
+ items:[{id:1,d:1,t:660,c:1,p:10},{id:2,d:1,t:840,c:3,p:4},{id:3,d:2,t:660,c:6,p:1},{id:4,d:2,t:720,c:6,p:12},{id:5,d:4,t:900,c:14,p:9}]};
+let S;try{S=JSON.parse(localStorage.getItem('kobeau-v1'))}catch(e){}
+if(!S||!S.items||!S.inq||!I[S.lang])S=structuredClone(DEF);
+S.mint??={c:0,f:0,a:0};if(!['low','rate','rev'].includes(S.sort))S.sort='low';
+let prev=null,view='compare',autoMsg='';
+const save=()=>{try{localStorage.setItem('kobeau-v1',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+/* ---------- text, money, dates ---------- */
+const t=(k,...a)=>(I[S.lang][k]??I.ko[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const D=()=>DD[S.lang];
+const ko=()=>S.lang==='ko';
+const loc=()=>LANGS.find(l=>l[0]===S.lang)[2];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const won=n=>ko()?(Math.round(n*10)/10).toLocaleString('ko-KR')+'만원':'₩'+Math.round(n*10000).toLocaleString('en-US');
+const hm=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+const dateOf=d=>{const [y,m,dd]=S.start.split('-').map(Number);return new Date(y,m-1,dd+d-1)};
+const dlab=d=>new Intl.DateTimeFormat(loc(),{month:'numeric',day:'numeric',weekday:'short'}).format(dateOf(d));
+const wday=d=>new Intl.DateTimeFormat(loc(),{weekday:'short'}).format(dateOf(d));
+const SVM={color:90,hair:90,makeup:60,nail:60,studio:90};
+const pp=id=>{if(typeof id==='number')return P.find(p=>p.id===id);const v=SV.find(x=>x.id===id);return v&&{id,c:v.k,dt:0,m:SVM[v.k],sv:1}};
+const cc=id=>{if(id<100)return C.find(c=>c.id===id);const b=BP.find(x=>x.id===id);if(b&&b.x==null){const [x,y]=AXY[b.a];b.x=x+(rs(b.id,1)-.5)*.012;b.y=y+(rs(b.id,2)-.5)*.009;b.sun=true}return b};
+const prov=id=>id<100?cc(id):BP.find(b=>b.id===id);
+const pname=x=>ko()?x.n:x.ne, ar=a=>ko()?a:AE[a]||a;
+const svi=id=>SV.findIndex(s=>s.id===id);
+const sname=(id,l)=>{const d=l?DD[l]:D();return (typeof id==='number'?d.pn[id-1]:d.sv[svi(id)])??((l||S.lang)==='ko'?NK[id]:NE[id])};
+const stip=id=>typeof id==='number'?D().pt[id-1]||'':'';
+const catName=k=>D().cat[CATK.indexOf(k)],catCol=k=>CATC[CATK.indexOf(k)];
+const days=()=>Array.from({length:S.N},(_,i)=>i+1);
+const slots=()=>{const a=[];for(let x=540;x<=1200;x+=30)a.push(x);return a};
+const sorted=items=>[...items].sort((a,b)=>a.d-b.d||a.t-b.t);
+const closeAt=d=>dateOf(d).getDay()===6?15*60:19*60;
+const travel=(a,b)=>{if(a===b)return 0;const A=cc(a),B=cc(b),km=Math.hypot((A.x-B.x)*88.4,(A.y-B.y)*111);return Math.round(km*3.5+10)};
+
+/* ---------- sample prices and ratings (deterministic) ---------- */
+const rs=(a,b)=>{let s=(a*7919+b*104729+13)%2147483647||1;for(let i=0;i<3;i++)s=s*16807%2147483647;return s/2147483647};
+/* ---------- wider catalogue: names people search, with search keywords (sample prices) ---------- */
+const NK={},NE={},rr=(lo,hi,x)=>lo+(hi-lo)*x;
+const AXY={'강남역':[127.0276,37.4979],'신논현':[127.0250,37.5045],'압구정':[127.0285,37.5270],'청담':[127.0470,37.5240],'신사':[127.0205,37.5165],'명동':[126.9858,37.5630],'을지로':[126.9930,37.5665],'홍대':[126.9240,37.5565],'연남':[126.9260,37.5625],'여의도':[126.9245,37.5215],'잠실':[127.1000,37.5135],'성수':[127.0560,37.5445]},AR=Object.keys(AXY);
+const W1=['다온','해봄','누리봄','가람','나래','미르','보늬','소예','아라','이든','해온','도담','루다','마루','별하','새론','온유','윤하','채움','하람','예솔','라엘','시온','단미'],W1E=['Daon','Haebom','Nuribom','Garam','Narae','Mir','Boni','Soye','Ara','Ideun','Haeon','Dodam','Ruda','Maru','Byeolha','Saeron','Onyu','Yunha','Chaeum','Haram','Yesol','Rael','Sion','Danmi'];
+const W2=['모담','서윤','하늘빛','다흰','은가비','그린나래','늘해랑','도란'],W2E=['Modam','Seoyun','Haneulbit','Dahuin','Eungabi','Geurinnarae','Neulhaerang','Doran'];
+const LSET=['ko en','ko en zh','ko en ja','ko en zh ja','ko en ru','ko en vi zh'];
+C.forEach(c=>{c.sp=c.k==='ps'||[1,3,4,6,10,11,13].includes(c.id);c.ne=c.ne.replace(' Dermatology',' Clinic');if(!c.sp)c.n=c.n.replace(' 피부과',' 의원')});
+for(let i=0;i<18;i++){const id=23+i,a=AR[(i*5+2)%12],sp=i%2===0,[x,y]=AXY[a];
+  C.push({id,n:`${a} ${W1[i]} ${sp?'피부과':'의원'}`,ne:`${AE[a]} ${W1E[i]} Clinic`,a,x:x+(rs(id,1)-.5)*.012,y:y+(rs(id,2)-.5)*.009,l:LSET[i%6].split(' '),doc:sp?1+Math.floor(rs(id,3)*4):0,sun:rs(id,4)<.25,sp,k:'derm',o:P.filter(p=>p.c!=='ps'&&rs(id,p.id+300)<.5).map(p=>p.id)})}
+for(let i=0;i<8;i++){const id=41+i,a=AR[i%5],[x,y]=AXY[a];
+  C.push({id,n:`${a} ${W2[i]} 성형외과`,ne:`${AE[a]} ${W2E[i]} Plastic Surgery`,a,x:x+(rs(id,1)-.5)*.012,y:y+(rs(id,2)-.5)*.009,l:LSET[(i+1)%6].split(' '),doc:2+Math.floor(rs(id,3)*5),sun:false,sp:true,k:'ps',o:P.filter(p=>p.c==='ps'&&rs(id,p.id+300)<.6).map(p=>p.id)})}
+const GENB=[];
+for(let i=0;i<8;i++)GENB.push([123+i,'hair',`${W1[i]} 헤어`,`${W1E[i]} Hair`,AR[(i*7+1)%12]]);
+for(let i=0;i<6;i++)GENB.push([131+i,'makeup',`${W1[8+i]} 메이크업`,`${W1E[8+i]} Makeup`,AR[(i*5+3)%12]]);
+for(let i=0;i<4;i++)GENB.push([137+i,'nail',`네일 ${W1[14+i]}`,`Nail ${W1E[14+i]}`,AR[(i*3+5)%12]]);
+for(let i=0;i<8;i++)GENB.push([141+i,'studio',`${W1[16+i]} 스튜디오`,`${W1E[16+i]} Studio`,AR[(i*4+6)%12]]);
+for(let i=0;i<3;i++)GENB.push([149+i,'color',`${W2[i]} 컬러랩`,`${W2E[i]} Color Lab`,AR[(i*4+1)%12]]);
+[[19,'압구정 모아결 성형외과','Apgujeong Moagyeol Plastic Surgery','압구정',127.0300,37.5278,'ko en zh ja',4,[13,14,15]],
+ [20,'신논현 달무리 성형외과','Sinnonhyeon Dalmuri Plastic Surgery','신논현',127.0262,37.5055,'ko en zh',6,[13,15,16]],
+ [21,'청담 새벽숲 성형외과','Cheongdam Saebyeoksup Plastic Surgery','청담',127.0452,37.5228,'ko en ja ru',3,[13,14,16]],
+ [22,'강남 온결 성형외과','Gangnam Ongyeol Plastic Surgery','강남역',127.0292,37.4992,'ko en zh vi',7,[13,14,15,16]]
+].forEach(([id,n,ne,a,x,y,l,doc,o])=>C.push({id,n,ne,a,x,y,l:l.split(' '),doc,sun:false,o,k:'ps',sp:true}));
+[[113,'hair','헤어 숲길','Hair Supgil','홍대'],[114,'hair','살롱 봄결','Salon Bomgyeol','성수'],[115,'hair','머리하는 날','Meori Day Salon','명동'],[116,'hair','온결 헤어','Ongyeol Hair','신사'],[117,'hair','바버 담','Barber Dam','을지로'],
+ [118,'makeup','메이크업 하루빛','Makeup Harubit','강남역'],[119,'makeup','스튜디오 고운','Studio Goun','홍대'],[120,'makeup','결 메이크업 아뜰리에','Gyeol Makeup Atelier','압구정'],
+ [121,'nail','네일 봄날','Nail Bomnal','명동'],[122,'nail','손톱 정원','Sontop Garden','성수'],...GENB
+].forEach(([id,k,n,ne,a])=>{const sv={};Object.entries({c1:[5,9],h1:[2.5,8],h2:[2,5],m1:[7,10],m2:[10,13],n1:[3,5],n2:[1.5,2.5]}).forEach(([sid,[lo,hi]],i)=>{if(SV.find(v=>v.id===sid).k===k)sv[sid]=Math.round(rr(lo,hi,rs(id,i+40))*2)/2});BP.push({id,k,n,ne,a,sv})});
+const topOf=k=>{const all=svcsOf(k);return TOPN[k]?TOPN[k].map(n=>all.find(id=>sname(id,'ko')===n)).filter(x=>x!=null):all.slice(0,10)};
+Object.assign(AL,{c1:'퍼스널컬러|퍼컬|personalcolor|웜톤|쿨톤|톤진단|パーソナルカラー',h1:'커트|컷|cut|haircut|カット',h2:'드라이|블로우|blowdry|스타일링',m1:'데일리|메이크업|makeup|メイク',m2:'촬영|화보|photoshoot|photo',n1:'젤네일|젤|gel|nail|ネイル',n2:'손케어|케어|manicure|매니큐어'});
+AL[9]+='|보툴렉스|botulax|리즈톡스|원더톡스|국산|미간|이마주름';AL[10]+='|볼륨|벨로테로|belotero';AL[1]+='|미백';AL[13]+='|매몰|절개|doubleeyelid|二重|双眼皮';AL[14]+='|다크서클|undereye';AL[15]+='|콧대|隆鼻';
+// [ko, en, family, recovery days, minutes, low, high, keywords]
+[['엘러간 보톡스','Allergan Botox','inj',0,20,12,35,'엘러간|앨러간|allergan|보톡스|botox|주름'],
+ ['제오민','Xeomin','inj',0,20,8,25,'제오민|xeomin|보톡스|botox|내성'],
+ ['코어톡스','Coretox','inj',0,20,5,15,'코어톡스|coretox|보톡스|botox|내성'],
+ ['나보타','Nabota','inj',0,20,3,10,'나보타|nabota|보톡스|botox'],
+ ['디스포트','Dysport','inj',0,20,8,22,'디스포트|dysport|보톡스|botox'],
+ ['사각턱 보톡스','Jaw Botox','inj',0,15,5,20,'사각턱|턱보톡스|jaw|masseter|보톡스|botox'],
+ ['승모근 보톡스','Trapezius Botox','inj',0,20,10,30,'승모근|바비톡스|traptox|barbie|어깨|보톡스|botox'],
+ ['종아리 보톡스','Calf Botox','inj',0,20,15,40,'종아리|calf|보톡스|botox'],
+ ['다한증 보톡스','Sweat Botox','inj',0,20,15,40,'다한증|겨드랑이|땀|hyperhidrosis|보톡스|botox'],
+ ['입술 필러','Lip filler','inj',2,20,15,40,'입술|lip|필러|filler'],
+ ['코 필러','Nose filler','inj',2,20,20,50,'코필러|필러|filler|nosefiller'],
+ ['턱끝 필러','Chin filler','inj',2,20,20,50,'턱끝|무턱|chin|필러|filler'],
+ ['애교살 필러','Aegyo-sal filler','inj',2,15,10,30,'애교살|aegyosal|필러|filler'],
+ ['팔자 필러','Smile-line filler','inj',2,20,20,50,'팔자|팔자주름|nasolabial|필러|filler'],
+ ['이마 필러','Forehead filler','inj',3,30,40,100,'이마|forehead|필러|filler'],
+ ['스컬트라','Sculptra','inj',2,30,60,120,'스컬트라|sculptra|콜라겐'],
+ ['래디어스','Radiesse','inj',2,30,40,90,'래디어스|레디어스|래디에스|레디에스|radiesse|콜라겐'],
+ ['엘란쎄','Ellanse','inj',2,30,50,110,'엘란쎄|ellanse|콜라겐'],
+ ['올리디아','Olidia','inj',2,30,40,90,'올리디아|olidia|콜라겐|plla'],
+ ['윤곽주사','Contour injection','inj',1,15,5,15,'윤곽주사|지방분해|vline|v라인|이중턱'],
+ ['브이올렛','V-OLET','inj',2,15,20,50,'브이올렛|volet|이중턱|지방분해'],
+ ['지방분해주사','Fat-dissolving injection','inj',1,20,5,20,'지방분해|fatdissolve|lipolysis|바디'],
+ ['물광주사','Water-glow injection','care',1,30,10,25,'물광|물광주사|skinbooster|수분|스킨부스터'],
+ ['엑소좀','Exosome','care',1,30,15,40,'엑소좀|exosome|asce|스킨부스터'],
+ ['스킨바이브','Skinvive','care',1,30,25,50,'스킨바이브|skinvive|물광|스킨부스터'],
+ ['리투오','Re2O','care',2,30,40,90,'리투오|re2o|ecm|스킨부스터'],
+ ['쥬베룩 볼륨','Juvelook Volume','care',2,30,30,70,'쥬베룩볼륨|juvelookvolume|레니스나|lenisna|쥬베룩'],
+ ['리쥬란 HB','Rejuran HB','care',2,30,30,60,'리쥬란hb|rejuranhb|리쥬란|rejuran'],
+ ['리쥬란 아이','Rejuran i','care',2,20,15,35,'리쥬란아이|눈가|rejurani|리쥬란|rejuran'],
+ ['연어주사 (PDRN)','Salmon DNA (PDRN)','care',1,30,10,30,'연어주사|pdrn|플라센텍스'],
+ ['샤넬주사','Filorga NCTF','care',1,30,10,30,'샤넬주사|필로르가|filorga|nctf'],
+ ['울트라콜','Ultracol','care',2,30,30,70,'울트라콜|ultracol|pdo|스킨부스터'],
+ ['백옥주사','Glutathione IV','care',0,30,3,10,'백옥|글루타치온|glutathione|수액|미백'],
+ ['신데렐라주사','Cinderella IV','care',0,30,3,10,'신데렐라|알파리포산|수액'],
+ ['블랙필','Black peel','care',3,30,5,15,'블랙필|blackpeel|필링|여드름'],
+ ['라라필','LHALA peel','care',0,30,5,15,'라라필|lhala|필링'],
+ ['밀크필','Milk peel','care',0,30,4,12,'밀크필|milkpeel|필링'],
+ ['알라딘필','Aladdin peel','care',3,30,8,20,'알라딘필|aladdin|필링'],
+ ['크라이오 진정 관리','Cryo soothing care','care',0,20,3,10,'크라이오|cryo|진정'],
+ ['탈모 두피 주사','Scalp injection for hair loss','care',0,30,10,30,'탈모|두피주사|hairloss|메조'],
+ ['레이저토닝','Laser toning','laser',0,20,3,15,'레이저토닝|토닝|toning|기미|미백'],
+ ['제네시스','Genesis','laser',0,20,5,15,'제네시스|genesis|홍조|모공'],
+ ['엑셀V','Excel V','laser',2,20,10,30,'엑셀v|excelv|홍조|혈관|기미'],
+ ['브이빔','V-Beam','laser',3,20,10,30,'브이빔|vbeam|홍조|혈관|여드름자국'],
+ ['클라리티','Clarity','laser',0,20,5,20,'클라리티|clarity|롱펄스|홍조'],
+ ['피코슈어','PicoSure','laser',1,30,10,35,'피코슈어|picosure|기미|잡티|피코|pico'],
+ ['피코웨이','PicoWay','laser',1,30,10,35,'피코웨이|picoway|피코|pico'],
+ ['피코프락셀','Pico fractional','laser',3,40,15,45,'피코프락셀|picofraxel|모공|흉터|피코'],
+ ['레블라이트','RevLite','laser',0,20,4,15,'레블라이트|revlite|토닝'],
+ ['CO2 레이저','CO2 laser','laser',7,30,5,30,'co2|씨오투|사마귀|비립종'],
+ ['레이저 제모','Laser hair removal','laser',0,20,3,15,'제모|레이저제모|젠틀맥스|gentlemax|아포지|hairremoval|脱毛'],
+ ['문신 제거','Tattoo removal','laser',7,30,10,50,'문신|타투|tattoo'],
+ ['사마귀·티눈 제거','Wart removal','laser',7,20,3,15,'사마귀|티눈|wart'],
+ ['비립종·한관종 제거','Milia and syringoma removal','laser',5,30,10,40,'비립종|한관종|milia|syringoma'],
+ ['겨드랑이 미백','Underarm brightening','laser',0,20,5,15,'겨드랑이|미백|underarm'],
+ ['튼살 치료','Stretch mark treatment','laser',3,40,15,50,'튼살|stretchmark'],
+ ['MTS','MTS microneedling','acne',2,40,8,25,'mts|엠티에스|마이크로니들|더마펜|dermapen'],
+ ['시크릿 RF','Secret RF','acne',3,45,15,40,'시크릿|secret|니들rf|모공|흉터'],
+ ['실펌X','Sylfirm X','acne',2,40,15,40,'실펌|sylfirm|기미|홍조|니들rf'],
+ ['버츄RF','Virtue RF','acne',2,40,20,50,'버츄|virtue|니들rf|모공'],
+ ['여드름 염증주사','Acne injection','acne',0,10,1,3,'염증주사|여드름주사|뾰루지|여드름'],
+ ['골드PTT','Gold PTT','acne',1,40,10,30,'골드ptt|goldptt|피지|여드름'],
+ ['네오빔','Neobeam','acne',0,20,5,15,'네오빔|neobeam|여드름'],
+ ['아그네스','Agnes','acne',3,40,20,60,'아그네스|agnes|피지선|여드름|한관종'],
+ ['서브시전','Subcision','acne',5,40,15,50,'서브시전|subcision|흉터|패인흉터'],
+ ['볼뉴머','Volnewmer','lift',0,40,20,60,'볼뉴머|volnewmer|리프팅|lifting|고주파'],
+ ['덴서티','Density','lift',0,40,30,80,'덴서티|density|리프팅|lifting|고주파'],
+ ['튠페이스','Tune Face','lift',0,40,20,60,'튠페이스|tuneface|리프팅|lifting'],
+ ['텐써마','10Therma','lift',0,40,30,80,'텐써마|10therma|tentherma|고주파|리프팅|lifting'],
+ ['리프테라','Liftera','lift',0,30,5,20,'리프테라|liftera|하이푸|hifu|리프팅|lifting'],
+ ['더블로 골드','Doublo Gold','lift',0,30,10,30,'더블로|doublo|하이푸|hifu|리프팅|lifting'],
+ ['울트라포머 MPT','Ultraformer MPT','lift',0,30,10,35,'울트라포머|ultraformer|mpt|하이푸|hifu|리프팅|lifting'],
+ ['울쎄라피 프라임','Ultherapy Prime','lift',0,60,80,220,'울쎄라프라임|프라임|ultherapyprime|울쎄라|ulthera|리프팅|lifting'],
+ ['아이써마지','Eye Thermage','lift',0,30,60,130,'아이써마지|eyethermage|눈가|써마지|thermage'],
+ ['아이슈링크','Eye Shurink','lift',0,20,5,15,'아이슈링크|눈가|슈링크|shurink'],
+ ['엠페이스','Emface','lift',0,30,30,80,'엠페이스|emface|리프팅|lifting'],
+ ['민트실 리프팅','MINT thread lift','lift',5,60,80,250,'민트실|민트리프팅|mint|실리프팅|thread'],
+ ['잼버실 리프팅','Jamber thread lift','lift',5,45,30,100,'잼버|jamber|실리프팅|thread'],
+ ['바디 인모드','Body InMode','lift',0,40,10,40,'바디인모드|바디|bodyinmode|인모드'],
+ ['엠스컬프트','Emsculpt','lift',0,30,15,40,'엠스컬프트|emsculpt|바디|복근'],
+ ['쿨스컬프팅','CoolSculpting','lift',1,60,30,80,'쿨스컬프팅|coolsculpting|냉동지방|바디'],
+ ['쌍꺼풀 수술(절개)','Double eyelid (incisional)','ps',7,90,120,250,'쌍꺼풀|쌍수|절개|eyelid|doubleeyelid|二重|双眼皮'],
+ ['눈매교정','Ptosis correction','ps',7,60,120,250,'눈매교정|안검하수|ptosis|졸린눈'],
+ ['앞트임','Epicanthoplasty','ps',7,45,80,180,'앞트임|트임|epicanthoplasty'],
+ ['뒤트임','Lateral canthoplasty','ps',7,45,80,180,'뒤트임|트임|canthoplasty'],
+ ['밑트임','Lower canthoplasty','ps',7,45,100,200,'밑트임|트임|canthoplasty'],
+ ['상안검 수술','Upper blepharoplasty','ps',7,60,150,300,'상안검|눈꺼풀|처진눈|blepharoplasty'],
+ ['하안검 수술','Lower blepharoplasty','ps',10,90,200,400,'하안검|눈밑|blepharoplasty'],
+ ['눈썹거상','Sub-brow lift','ps',7,60,150,300,'눈썹거상|눈썹하거상|browlift'],
+ ['눈 재수술','Eye revision surgery','ps',7,120,200,500,'눈재수술|재수술|revision'],
+ ['코끝 성형','Tip plasty','ps',10,90,200,400,'코끝|복코|tipplasty|코성형|nose'],
+ ['매부리코 교정','Hump reduction','ps',10,120,300,550,'매부리|hump|코성형|nose'],
+ ['콧볼 축소','Alar reduction','ps',7,45,100,220,'콧볼|콧볼축소|alar|코성형|nose'],
+ ['휜코 교정','Deviated nose correction','ps',10,120,350,650,'휜코|비중격|septoplasty|코성형|nose'],
+ ['코 재수술','Revision rhinoplasty','ps',10,150,500,1000,'코재수술|재수술|revision|nose'],
+ ['실 코 성형 (하이코)','Thread nose lift (Hiko)','ps',3,30,40,120,'하이코|hiko|미스코|실코'],
+ ['광대 축소','Zygoma reduction','ps',14,120,400,800,'광대|광대축소|zygoma|윤곽|contouring'],
+ ['사각턱 수술','Jaw reduction','ps',14,120,400,800,'사각턱|하악각|jaw|vline|v라인|윤곽|contouring'],
+ ['턱끝 수술 (T절골)','Genioplasty','ps',14,90,300,600,'턱끝|무턱|t절골|genioplasty|윤곽|contouring'],
+ ['안면윤곽 3종','Facial contouring (3 areas)','ps',14,240,900,1800,'안면윤곽|윤곽|contouring|v라인|vline|轮廓|輪郭'],
+ ['양악 수술','Two-jaw surgery','ps',21,300,1500,2500,'양악|twojaw|주걱턱|돌출입'],
+ ['돌출입 수술 (ASO)','Protruding mouth surgery (ASO)','ps',21,180,900,1600,'돌출입|aso'],
+ ['이마 보형물','Forehead implant','ps',10,90,300,600,'이마|이마보형물|forehead'],
+ ['심부볼 제거','Buccal fat removal','ps',7,45,100,250,'심부볼|buccalfat|볼살'],
+ ['이중턱 지방흡입','Double-chin liposuction','ps',7,45,100,250,'이중턱|턱밑|지방흡입|chin|lipo'],
+ ['안면거상','Facelift','ps',14,240,800,1800,'안면거상|거상|facelift'],
+ ['미니 거상','Mini facelift','ps',10,150,400,900,'미니거상|거상|minilift|facelift'],
+ ['이마거상','Forehead lift','ps',10,120,350,700,'이마거상|내시경|foreheadlift'],
+ ['목 거상','Neck lift','ps',14,180,500,1100,'목거상|목주름|necklift'],
+ ['입꼬리 수술','Mouth corner lift','ps',7,45,120,250,'입꼬리|입꼬리수술|mouthcorner|smilelift'],
+ ['인중축소','Lip lift','ps',7,60,150,300,'인중|인중축소|liplift'],
+ ['입술 축소','Lip reduction','ps',7,45,120,250,'입술축소|lipreduction'],
+ ['보조개 수술','Dimple surgery','ps',3,20,40,100,'보조개|dimple'],
+ ['귀족수술','Paranasal implant','ps',7,45,150,300,'귀족수술|귀족|팔자|paranasal'],
+ ['지방흡입 (복부)','Abdominal liposuction','ps',7,120,250,600,'지방흡입|지흡|복부|lipo|liposuction|吸脂'],
+ ['지방흡입 (허벅지)','Thigh liposuction','ps',7,150,300,700,'지방흡입|지흡|허벅지|thigh|lipo|liposuction'],
+ ['지방흡입 (팔)','Arm liposuction','ps',7,90,200,450,'지방흡입|지흡|팔뚝|arm|lipo|liposuction'],
+ ['가슴 확대','Breast augmentation','ps',14,120,600,1200,'가슴|가슴성형|보형물|모티바|breast|隆胸|豊胸'],
+ ['가슴 축소','Breast reduction','ps',14,180,600,1200,'가슴축소|가슴|breastreduction'],
+ ['가슴 거상','Breast lift','ps',14,180,600,1200,'가슴거상|처진가슴|가슴|mastopexy'],
+ ['여유증 수술','Gynecomastia surgery','ps',7,90,200,450,'여유증|gynecomastia'],
+ ['복부 성형','Tummy tuck','ps',14,180,600,1200,'복부성형|뱃살|tummytuck'],
+ ['힙업 지방이식','Hip fat grafting','ps',14,180,500,1000,'힙업|엉덩이|골반|bbl|hip'],
+ ['줄기세포 지방이식','Stem-cell fat grafting','ps',7,120,300,700,'줄기세포|지방이식|stemcell|fat'],
+ ['모발이식','Hair transplant','ps',10,300,300,900,'모발이식|탈모|hairtransplant'],
+ ['헤어라인 교정','Hairline correction','ps',10,240,250,700,'헤어라인|hairline|모발이식'],
+ ['귀 성형','Otoplasty','ps',7,90,200,450,'귀성형|요정귀|칼귀|누운귀|otoplasty'],
+ ['흉터 성형','Scar revision','ps',7,60,50,200,'흉터|scar']
+].forEach(([ko,en,c,dt,m,lo,hi,al])=>{const id=P.length+1;P.push({id,c,dt,m,lo,hi});NK[id]=ko;NE[id]=en;AL[id]=al;
+  C.filter(x=>(x.k==='ps')===(c==='ps')).map(x=>[rs(x.id,id+300),x]).sort((a,b)=>a[0]-b[0]).forEach(([r,x],i)=>{if(i<3||r<.45)x.o.push(id)})});
+// [kind, ko, en, low, high, keywords]
+[['hair','남성 커트','Men\'s cut',1.8,5,'남자커트|남성|커트|cut|바버|barber'],
+ ['hair','앞머리 커트','Bangs trim',.5,1.5,'앞머리|뱅|bangs|커트'],
+ ['hair','레이어드 컷','Layered cut',3,9,'레이어드|layered|커트|컷'],
+ ['hair','허쉬컷','Hush cut',3,9,'허쉬컷|허쉬|hushcut|커트|컷'],
+ ['hair','단발 커트','Bob cut',3,8,'단발|태슬컷|bob|커트|컷'],
+ ['hair','일반 펌','Basic perm',6,15,'파마|perm|パーマ'],
+ ['hair','디지털 펌','Digital perm',10,25,'디지털펌|셋팅펌|digitalperm|파마|perm'],
+ ['hair','볼륨 매직','Volume magic',10,25,'볼륨매직|매직|스트레이트|straight'],
+ ['hair','매직 셋팅','Magic setting perm',15,35,'매직셋팅|매직|셋팅|파마|perm'],
+ ['hair','히피펌','Hippie perm',10,25,'히피펌|hippie|파마|perm'],
+ ['hair','빌드펌','Build perm',12,28,'빌드펌|buildperm|파마|perm'],
+ ['hair','남성 다운펌','Men\'s down perm',3,6,'다운펌|downperm|남자|파마|perm'],
+ ['hair','남성 펌','Men\'s perm',6,14,'쉐도우펌|가르마펌|애즈펌|리프펌|남자펌|파마|perm'],
+ ['hair','뿌리 염색','Root touch-up',4,9,'뿌리염색|뿌염|root|염색|color'],
+ ['hair','전체 염색','Full color',7,18,'염색|컬러|color|カラー'],
+ ['hair','탈색','Bleach',8,20,'탈색|블리치|bleach'],
+ ['hair','애쉬·블론드 컬러','Ash and blonde color',15,40,'애쉬|블론드|금발|ash|blonde|탈색|염색'],
+ ['hair','발레아쥬','Balayage',18,45,'발레아쥬|balayage|하이라이트|옴브레|ombre|염색'],
+ ['hair','시크릿 투톤','Secret two-tone',8,20,'시크릿투톤|투톤|이어링컬러|secret|염색'],
+ ['hair','톤다운 염색','Tone-down color',5,12,'톤다운|흑발|블랙|염색'],
+ ['hair','새치 염색','Gray coverage',5,12,'새치|흰머리|gray|염색'],
+ ['hair','두피 스케일링','Scalp scaling',3,9,'두피|스케일링|scalp'],
+ ['hair','헤드스파','Head spa',5,15,'헤드스파|headspa|스파|ヘッドスパ'],
+ ['hair','모발 클리닉','Hair treatment',5,15,'클리닉|트리트먼트|treatment|단백질'],
+ ['hair','케라틴 트리트먼트','Keratin treatment',10,25,'케라틴|keratin|클리닉'],
+ ['hair','붙임머리','Hair extensions',20,45,'붙임머리|익스텐션|extension|エクステ'],
+ ['hair','아이돌 헤어 스타일링','K-pop idol hair styling',6,14,'아이돌|kpop|idol|스타일링'],
+ ['hair','업스타일','Updo',5,12,'업스타일|올림머리|updo|웨딩'],
+ ['hair','고데기 스타일링','Iron styling',2.5,6,'고데기|웨이브|iron|스타일링'],
+ ['hair','브레이드','Braids',8,25,'브레이드|땋기|레게|braid'],
+ ['makeup','아이돌 메이크업','K-pop idol makeup',8,16,'아이돌|kpop|idol'],
+ ['makeup','웨딩 메이크업','Wedding makeup',25,45,'웨딩|신부|bridal|wedding|ブライダル'],
+ ['makeup','혼주 메이크업','Parents\' wedding makeup',15,28,'혼주|wedding'],
+ ['makeup','하객 메이크업','Guest makeup',7,13,'하객|guest'],
+ ['makeup','헤어·메이크업 세트','Hair and makeup set',11,20,'헤메|헤어메이크업|세트|hairmakeup|hairandmakeup'],
+ ['makeup','면접 메이크업','Interview makeup',6,11,'면접|승무원|interview'],
+ ['makeup','증명사진 메이크업','ID photo makeup',5,10,'증명사진|여권|idphoto'],
+ ['makeup','프로필 촬영 메이크업','Profile shoot makeup',9,16,'프로필|바디프로필|profile|촬영'],
+ ['makeup','한복 메이크업','Hanbok makeup',7,13,'한복|hanbok|경복궁'],
+ ['makeup','남성 메이크업','Men\'s makeup',6,12,'남자|남성|그루밍|men'],
+ ['makeup','메이크업 레슨','Makeup lesson',9,18,'레슨|클래스|원데이|lesson|class'],
+ ['makeup','속눈썹 펌','Lash lift',3.5,6,'속눈썹펌|래쉬리프트|lashlift|まつ毛パーマ'],
+ ['makeup','속눈썹 연장','Lash extensions',5,10,'속눈썹연장|속눈썹|lashextension|まつエク'],
+ ['makeup','눈썹 왁싱','Brow waxing',2,4,'눈썹왁싱|왁싱|brow|waxing'],
+ ['makeup','눈썹 정리','Brow shaping',1,3,'눈썹정리|눈썹|brow'],
+ ['nail','젤 페디큐어','Gel pedicure',5,9,'페디|pedi|pedicure'],
+ ['nail','네일 아트','Nail art',6,14,'아트|art|파츠'],
+ ['nail','젤 제거','Gel removal',1,2.5,'제거|쏙오프|removal'],
+ ['nail','네일 연장','Nail extensions',8,15,'연장|extension|팁'],
+ ['studio','프로필 사진','Profile photos',8,25,'프로필|profile|촬영|사진|photo'],
+ ['studio','증명·여권 사진','ID and passport photos',2,5,'증명사진|여권|idphoto|passport|사진'],
+ ['studio','아이돌 컨셉 촬영','K-pop idol concept shoot',10,30,'아이돌|컨셉|kpop|idol|화보|촬영'],
+ ['studio','한복 촬영','Hanbok photo shoot',8,25,'한복|hanbok|경복궁|촬영'],
+ ['studio','커플·우정 사진','Couple and friends photos',6,18,'커플|우정|친구|couple|friends|사진'],
+ ['studio','바디프로필','Body profile',20,50,'바디프로필|바프|bodyprofile|프로필'],
+ ['studio','개인 화보','Personal pictorial',15,45,'화보|pictorial|개인화보|촬영'],
+ ['studio','웨딩 스냅','Wedding snap',30,90,'웨딩|스냅|wedding|snap'],
+ ['studio','가족 사진','Family photos',10,30,'가족|family|사진'],
+ ['studio','흑백 사진','Black-and-white portrait',3,8,'흑백|blackandwhite|사진'],
+ ['studio','반려동물 촬영','Pet photo shoot',8,22,'반려동물|강아지|pet|촬영'],
+ ['color','퍼스널 컬러 + 메이크업','Personal color with makeup',12,22,'퍼스널컬러|퍼컬|personalcolor|메이크업'],
+ ['color','골격·체형 진단','Body frame analysis',6,14,'골격|체형|bodytype|skeletal'],
+ ['color','이미지 컨설팅','Image consulting',10,25,'이미지|컨설팅|imageconsulting']
+].forEach(([k,ko,en,lo,hi,al],i)=>{const id=k[0]+'x'+i;SV.push({id,k});NK[id]=ko;NE[id]=en;AL[id]=al;
+  BP.filter(b=>b.k===k).map(b=>[rs(b.id,i+700),b]).sort((a,b)=>a[0]-b[0]).forEach(([r,b],j)=>{if(j<3||r<.55)b.sv[id]=Math.round(rr(lo,hi,rs(b.id,i+900))*2)/2})});
+function offers(pid,sid){
+  const med=pid<100,k=med?sid:svi(sid)+20;
+  const L0=med?Math.round(pp(sid).lo+(pp(sid).hi-pp(sid).lo)*rs(pid,k)):prov(pid).sv[sid];
+  const o=[{s:'list',v:L0}];
+  if(rs(pid*3+1,k)<(med?.6:.45)){const v=med?Math.max(1,Math.round(L0*(.72+.2*rs(pid,k+50)))):Math.round(L0*8.5)/10;if(v<L0)o.push({s:'site',v})}
+  if(med&&rs(pid*5+2,k)<.7){const v=Math.max(1,Math.round(L0*(.78+.2*rs(pid+50,k))));if(v<L0)o.push({s:'gu',v})}
+  return o.sort((a,b)=>a.v-b.v);
+}
+const bp=(c,p)=>offers(c,p)[0].v;
+function rating(pid){
+  const med=pid<100,g=Math.round((4.1+.8*rs(pid,901))*10)/10,gn=Math.round(40+800*rs(pid,902));
+  const u=med?Math.round((4.2+.7*rs(pid,903))*10)/10:null,un=med?Math.round(10+300*rs(pid,904)):0,rd=Math.floor(30*rs(pid,905));
+  return {g,gn,u,un,rd,all:Math.round((g*gn+(u||0)*un)/(gn+un)*10)/10};
+}
+
+/* ---------- navigation ---------- */
+function nav(){
+  const items=[['compare','compare','tag'],['clinics','clinics','derm'],['planner','planner','cal'],['inquiries','inquiries','bag']];
+  const h=items.map(([k,n,i])=>`<a href="#${k}" ${k===view?'aria-current="page"':''}>${ico(i)}<span>${t(n)}${k==='inquiries'&&S.inq.length?` <span class="num">${S.inq.length}</span>`:''}</span></a>`).join('');
+  $('hnav').innerHTML=h;$('bnav').innerHTML=h;
+}
+function route(){
+  const h=location.hash.slice(1);
+  view=['planner','inquiries','clinics'].includes(h)?h:'compare';
+  ['compare','inquiries','planner','clinics'].forEach(v=>$('v-'+v).hidden=v!==view);$('mintBtn').hidden=view==='inquiries';
+  render();scrollTo(0,0);
+}
+function applyT(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=t(e.dataset.tp);e.setAttribute('aria-label',t(e.dataset.tp))});
+  $('lang').innerHTML=LANGS.map(([k,n])=>`<option value="${k}" ${k===S.lang?'selected':''}>${n}</option>`).join('');
+  const bo=BUD.map(b=>`<option value="${b}" ${b===S.budget?'selected':''}>${b?t('bMax',won(b)):t('bAny')}</option>`).join('');
+  $('budget').innerHTML=bo;$('budget2').innerHTML=bo;
+}
+function render(){
+  save();applyT();nav();
+  renderMint();
+  if(view==='compare')renderCompare();
+  else if(view==='inquiries')renderInq();
+  else if(view==='clinics')renderClinics();
+  else renderPlanner();
+}
+
+/* ---------- real published prices (clinic sites, Gangnam Unni, Babitalk) ---------- */
+const KP=window.KBP||{rows:[]},RP={};
+const RT={ulthera:'울쎄라',thermage:'써마지',shurink:'슈링크 유니버스',rejuran:'리쥬란 힐러',botox:'보톡스',onda:'온다 리프팅',xerf:'세르프',oligio:'올리지오',inmode:'인모드',juvelook:'쥬베룩',potenza:'포텐자',pico:'피코토닝',radiesse:'래디어스'},RSRC={hp:'hp',gu:'srcgu',bt:'srcbt'};
+let RSID=null;
+const realKey=sid=>{if(!RSID){RSID={};const all=svcsOf('derm');for(const k in RT){const id=all.find(x=>sname(x,'ko')===RT[k]);if(id!=null)RSID[id]=k}}return RSID[sid]};
+const RAR=[['강남역·신논현','Gangnam · Sinnonhyeon',/강남|신논현|역삼|선릉/],['신사·논현','Sinsa · Nonhyeon',/신사|논현|학동/],['압구정·청담','Apgujeong · Cheongdam',/압구정|청담/],['명동·을지로','Myeongdong · Euljiro',/명동|을지로/],['홍대·신촌','Hongdae · Sinchon',/홍대|신촌/],['서초·반포·도곡','Seocho · Banpo · Dogok',/서초|반포|매봉|도곡|양재/],['그 외','Other',/./]],rarea=b=>RAR.find(a=>a[2].test(b))[0],rarL=a=>ko()?a:RAR.find(x=>x[0]===a)[1];
+const realRows=sid=>{const k=realKey(sid);return k?KP.rows.filter(r=>r.t===k):[]};
+const krw=n=>ko()?(n>=10000?(n/10000).toLocaleString('ko-KR',{maximumFractionDigits:3})+'만원':n.toLocaleString('ko-KR')+'원'):'₩'+n.toLocaleString('en-US');
+const nv=r=>r.vat==='e'?Math.round(r.v*1.1):r.v,nvf=r=>(r.f?1e9:0)+nv(r),RDEF={ulthera:'300샷',thermage:'600샷',shurink:'300샷',rejuran:'2cc',botox:'사각턱 국산',onda:'60kJ',xerf:'300샷',oligio:'300샷',inmode:'FX 얼굴 전체',juvelook:'1cc',potenza:'얼굴 전체 · 모공팁',pico:'1회',radiesse:'1시린지'};
+function realView(sid){
+  const all=realRows(sid);if(!all.length)return null;
+  const rows=all.filter(r=>(S.area==='all'||rarea(r.b)===S.area)&&(!S.budget||nv(r)<=S.budget*1e4));
+  const opts=[...new Set(all.map(r=>r.o))].map(o=>[o,new Set(rows.filter(r=>r.o===o).map(r=>r.c+'|'+r.b)).size]).sort((a,b)=>a[0].localeCompare(b[0],'ko',{numeric:true}));
+  const dk=RDEF[realKey(sid)],has=o=>opts.some(x=>x[0]===o),by=new Map();
+  let cur=has(RP[sid])?RP[sid]:has(dk)?dk:opts[0][0];
+  if(!has(RP[sid])&&!opts.find(x=>x[0]===cur)[1]){const alt=opts.find(x=>x[1]);if(alt)cur=alt[0]}
+  rows.filter(r=>r.o===cur).forEach(r=>{const k=r.c+'|'+r.b,m=by.get(k)||by.set(k,new Map()).get(k),p=m.get(r.s);if(!p||nvf(r)<nvf(p))m.set(r.s,r)});
+  const cl=[...by.values()].map(m=>[...m.values()].sort((x,y)=>nvf(x)-nvf(y))).sort((a,b)=>nvf(a[0])-nvf(b[0]));
+  return {opts,cur,cl,min:cl.length?nv(cl[0][0]):null};
+}
+function realBlock(sid){
+  const v=realView(sid);if(!v)return '';
+  return `<div class="sv"><div class="svh"><div><h2>${sname(sid)}<span class="tagm">${t('realTag')}</span></h2><p class="sub">${t('realSub',KP.asof)}</p></div>${v.cl.length?`<b class="svm num">${t('fromN2',krw(v.min),v.cl.length)}</b>`:''}</div>
+    <div class="ropt" role="group">${v.opts.map(([o,n])=>`<button data-ropt="${esc(o)}" data-rsid="${sid}" aria-pressed="${o===v.cur}">${esc(o)} <span class="num">${n}</span></button>`).join('')}</div>
+    ${v.cl.length?'':`<p class="none">${t('none')}</p>`}<ul class="rws">${v.cl.map(a=>`<li class="rw"><div class="rn"><b>${esc(a[0].c)}${a[0].b?`<span class="rb">${esc(a[0].b)}</span>`:''}${nv(a[0])===v.min?`<span class="tagm">${t('lowest')}</span>`:''}</b></div>
+      <div class="rpl">${a.map((r,i)=>`<a href="${esc(r.u)}" target="_blank" rel="noopener" class="${i?'':'best'}"><span>${t(RSRC[r.s])}</span><b class="num">${krw(r.v)}</b>${ico('chev')}${r.vat==='e'?`<small>${t('vatEx',krw(nv(r)))}</small>`:r.vat==='u'?`<small>${t('vatU')}</small>`:''}${r.cond?`<small>${esc(r.cond)}</small>`:''}</a>`).join('')}</div></li>`).join('')}</ul>
+    <div class="svf"><span>${t('realNote')}</span></div></div>`;
+}
+
+/* ---------- compare ---------- */
+const provsFor=sid=>typeof sid==='number'?C.filter(c=>c.o.includes(sid)):BP.filter(b=>b.sv[sid]!=null);
+const svcsOf=k=>k==='derm'?P.filter(p=>p.c!=='ps').sort((a,b)=>CATK.indexOf(a.c)-CATK.indexOf(b.c)).map(p=>p.id):k==='ps'?P.filter(p=>p.c==='ps').map(p=>p.id):SV.filter(s=>s.k===k).map(s=>s.id);
+const nz=x=>String(x).toLowerCase().replace(/[\s·\-()]/g,'');
+const cnt=r=>r.gn+r.un;
+let lastMatch=[],tipN=0,catOpen=false;
+function renderCompare(){
+  const RC=HC.map((h,n)=>[h[0],n]).filter(([k])=>svcsOf(k).some(x=>realKey(x)));
+  if(!RC.some(c=>c[0]===S.hc))S.hc=RC.length?RC[0][0]:'derm';
+  $('htabs').innerHTML=RC.map(([k,n])=>`<button data-hc="${k}" aria-pressed="${S.hc===k}">${D().hc[n]}</button>`).join('');$('htabs').hidden=RC.length<2;
+  {const h=$('htabs'),a=h.querySelector('[aria-pressed=true]');h.setAttribute('aria-label',t('category'));if(a)h.scrollLeft=a.offsetLeft-(h.clientWidth-a.offsetWidth)/2}
+  $('realLink').innerHTML=t('realLink',KC.rows.length.toLocaleString('en-US'))+ico('chev');$('realLink').hidden=!['derm','ps'].includes(S.hc)||!!S.hq.trim()||!!S.open;
+  const q=nz(S.hq.trim());
+  const allS=q?[...svcsOf('derm'),...svcsOf('ps'),...SV.map(x=>x.id)]:svcsOf(S.hc),svcs=allS.filter(x=>realKey(x)),areas=RAR.map(a=>a[0]).filter(a=>KP.rows.some(r=>rarea(r.b)===a));
+  if(S.area!=='all'&&!areas.includes(S.area))S.area='all';
+  $('area').innerHTML=`<option value="all">${t('areaAll')}</option>`+areas.map(a=>`<option value="${a}" ${a===S.area?'selected':''}>${rarL(a)}</option>`).join('');
+  $('area').setAttribute('aria-label',t('area'));$('budget').setAttribute('aria-label',t('budget'));
+  {const ch=topOf(S.hc).filter(x=>realKey(x)).map(x=>sname(x).split(' ')[0]);$('sq').innerHTML=ch.map(v=>`<button data-sq="${esc(v)}">${esc(v)}</button>`).join('');$('sq').hidden=!ch.length}
+  $('sorts').innerHTML=[['low','sLow'],['rate','sRate'],['rev','sRev']].map(([k,n])=>`<button data-sort="${k}" aria-pressed="${S.sort===k}">${t(n)}</button>`).join('');
+  $('sorts').setAttribute('aria-label',t('sort'));
+  const al=x=>(AL[x]||'').split('|').filter(a=>a.length>1);
+  let match=svcs.filter(x=>!q||[S.lang,'ko','en'].some(l=>nz(sname(x,l)).includes(q))||al(x).some(a=>a.includes(q)));
+  if(q&&!match.length)match=svcs.filter(x=>al(x).some(a=>a!=='리프팅'&&a!=='lifting'&&q.includes(a)));
+  const inArea=p=>S.area==='all'||p.a===S.area,pick=S.open&&match.some(x=>String(x)===S.open)?match.filter(x=>String(x)===S.open):null;
+  const asList=!pick&&(!q||match.length!==1);
+  $('sorts').hidden=asList;
+  if(asList){
+    const rows=(q?match:topOf(S.hc).filter(x=>realKey(x))).map(sid=>{const rv=realView(sid);return rv&&rv.cl.length?{sid,n:rv.cl.length,real:rv}:null}).filter(Boolean);
+    const miss=q&&!match.length&&allS.some(x=>[S.lang,'ko','en'].some(l=>nz(sname(x,l)).includes(q))||al(x).some(a=>a.includes(q)||q.includes(a)&&a!=='리프팅'&&a!=='lifting'));
+    const li=rows.map((r,i)=>`<li><button data-pick="${r.sid}">${q?'':`<i class="rk num">${i+1}</i>`}<span><b>${sname(r.sid)}</b><span>${r.real?esc(r.real.cur)+' · ':''}${t('nPlaces',r.n)}</span></span><span class="ixp num">${t('fromV',r.real?krw(r.real.min):won(r.min))}</span>${ico('chev')}</button></li>`).join('');
+    $('res').innerHTML=li?`<div class="sv"><h2>${q?t('found',rows.length):t('realH')}</h2>${q?'':`<p class="sub">${t('realOnly')}</p>`}<ul class="ix${q?'':' rkd'}">${li}</ul></div>`:`<p class="none">${t(miss?'noReal':'none')}</p>`;return}
+  lastMatch=pick||match;
+  $('sorts').hidden=(pick||match).every(x=>realView(x));
+  const html=(pick||match).map(sid=>{
+    const rb=realBlock(sid);if(rb)return rb;
+    const med=typeof sid==='number';
+    let rows=provsFor(sid).filter(p=>S.area==='all'||p.a===S.area).map(p=>{const o=offers(p.id,sid);return {p,o,b:o[0],r:rating(p.id)}});
+    const total=rows.length;
+    if(S.budget)rows=rows.filter(r=>r.b.v<=S.budget);
+    const hid=total-rows.length;
+    if(!rows.length&&!hid)return '';
+    const min=Math.min(...rows.map(r=>r.b.v));
+    rows.sort(S.sort==='rate'?(a,b)=>b.r.all-a.r.all||a.b.v-b.b.v:S.sort==='rev'?(a,b)=>cnt(b.r)-cnt(a.r)||a.b.v-b.b.v:(a,b)=>a.b.v-b.b.v||b.r.all-a.r.all);
+    const shown=rows;
+    const pr=med?pp(sid):null,kn=sname(sid,'ko');
+    const gq=encodeURIComponent(`${kn} 후기 ${S.area==='all'?'서울':S.area}`),rq=encodeURIComponent(`${sname(sid,'en')} Seoul`);
+    return `<div class="sv"><div class="svh"><div><h2>${sname(sid)}</h2><p class="sub">${med?[pr.dt?t('recDays',pr.dt):t('recNone'),t('min',pr.m),stip(sid)].filter(Boolean).join(' · '):''}</p></div>${rows.length?`<b class="svm num">${t('fromN2',won(min),rows.length)}</b>`:''}</div>
+      <div class="ext"><a href="https://www.google.com/search?q=${gq}" target="_blank" rel="noopener">${t('gS')}</a><a href="https://www.reddit.com/search/?q=${rq}" target="_blank" rel="noopener">${t('rS')}</a>${med?`<a href="https://www.gangnamunni.com/" target="_blank" rel="noopener">${t('guS')}</a>`:''}</div>
+      <ul class="rws">${shown.map(r=>{const p=r.p,key=p.id+'|'+sid,saved=S.inq.some(i=>i.pid===p.id&&String(i.sid)===String(sid));
+        const href=priceUrl(p,sid,r.b.s);
+        return `<li class="rw"><a class="rl" href="${href}" target="_blank" rel="noopener"><div class="rn"><b>${esc(pname(p))}${r.b.v===min?`<span class="tagm">${t('lowest')}</span>`:''}${p.sp?`<span class="tagn">${t(p.k==='ps'?'specP':'specD')}</span>`:''}</b><span class="rt"><b class="num">★ ${r.r.all.toFixed(1)}</b> · ${t('revN',cnt(r.r).toLocaleString('en-US'))}</span><span>Google ${r.r.g.toFixed(1)}${r.r.u?` · ${t('srcgu')} ${r.r.u.toFixed(1)}`:''} · Reddit ${t('mention',r.r.rd)}</span><span>${ar(p.a)}${med?`${p.sp?` · ${t('docs',p.doc)}`:''} · ${p.l.map(x=>LN[x]).join(' ')}`:(D().ld[p.id-101]?` · ${D().ld[p.id-101]}`:'')}</span></div>
+          <div class="rp"><b class="num">${won(r.b.v)}</b><span class="src">${t('src'+r.b.s)}</span>${r.o.slice(1).map(x=>`<span>${t('src'+x.s)} <span class="num">${won(x.v)}</span></span>`).join('')}</div>${ico('chev')}</a>
+          <div class="ra"><button class="btn1" data-inq="${key}" ${saved?'disabled':''}>${ico(saved?'check':'plus')}${t(saved?'inqd':'inq')}</button><button class="btn2" data-plan="${key}">${ico('cal')}${t('toPlan')}</button></div></li>`}).join('')}</ul>
+      ${hid?`<div class="svf"><span>${t('hid',hid)}</span></div>`:''}</div>`}).join('');
+  $('res').innerHTML=(pick?`<button class="back" data-back="1">${ico('chev')}${t('allSv')}</button>`:'')+(html||`<p class="none">${t('none')}</p>`);
+}
+
+/* ---------- mint character ---------- */
+let mgN=0;
+function mintSvg(m){
+  const [c,d]=MC[m.c]||MC[0],k='#10201f',id='mg'+(mgN++);
+  const lobes=[0,1,2,3,4].map(i=>{const a=(-90+72*i)*Math.PI/180;return `<circle cx="${(24+7.6*Math.cos(a)).toFixed(1)}" cy="${(25.5+7.6*Math.sin(a)).toFixed(1)}" r="11.4"/>`}).join('');
+  const eo=x=>{const px=x+(x<24?.7:-.7);return `<ellipse cx="${x}" cy="24" rx="5.2" ry="5.8" fill="#fff"/><ellipse cx="${px}" cy="24.4" rx="3.5" ry="4.1" fill="${k}"/><g transform="translate(${px-.9} 23.2)"><path class="tw" d="M0-2.6L.6-.6 2.6 0 .6.6 0 2.6-.6.6-2.6 0-.6-.6z" fill="#fff"/></g><circle cx="${px+1.3}" cy="26.3" r=".6" fill="#fff" opacity=".9"/>`};
+  const ea=x=>`<path d="M${x-4.2} 25.5q4.2-6 8.4 0" fill="none" stroke="${k}" stroke-width="2" stroke-linecap="round"/>`;
+  const eyes=m.f===1?ea(17.5)+ea(30.5):m.f===2?eo(17.5)+ea(30.5):eo(17.5)+eo(30.5);
+  const acc=['',
+    `<path d="M36.5 11l-6.5-3.8v7.6zM36.5 11l6.5-3.8v7.6z" fill="#f47c7c"/><circle cx="36.5" cy="11" r="2.1" fill="#d95f5f"/>`,
+    `<g fill="none" stroke="${k}" stroke-width="1.4"><circle cx="17.5" cy="24" r="6.1"/><circle cx="30.5" cy="24" r="6.1"/></g>`,
+    `<path d="M13.5 11.5c1.5-5 5.5-8 10.5-8s9 3 10.5 8c-3.4 1.6-6.8 2.3-10.5 2.3s-7.1-.7-10.5-2.3z" fill="#17201e"/><circle cx="24" cy="2.6" r="1.5" fill="#17201e"/>`,
+    `<g transform="translate(37 12)">${[0,1,2,3,4].map(i=>`<circle cx="${(3.1*Math.sin(i*1.2566)).toFixed(2)}" cy="${(-3.1*Math.cos(i*1.2566)).toFixed(2)}" r="2.4" fill="#fff"/>`).join('')}<circle r="1.9" fill="#f2c94c"/></g>`][m.a]||'';
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="14" y1="6" x2="30" y2="46"><stop offset=".2" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs><g fill="url(#${id})">${lobes}</g>${eyes}${acc}</svg>`;
+}
+function renderMint(){
+  $('mintBtn').innerHTML=`<span class="say">${t('mintSay')}</span>`+mintSvg({c:0,f:0,a:0});
+  $('mintBtn').setAttribute('aria-label',t('recoH'));
+}
+function renderAuto(){
+  $('auTrip').textContent=`${dlab(1)} – ${dlab(S.N)} · ${t('nightsDays',S.N-1,S.N)} · ${S.budget?t('bMax',won(S.budget)):t('bAny')}`;
+  $('concerns').innerHTML=CONC.map((_,k)=>`<button class="chip" data-con="${k}" aria-pressed="${S.concerns.includes(k)}">${D().con[k]}</button>`).join('');
+  $('auRep').textContent=t('auRep');$('auRep').hidden=!S.items.length;
+  $('auX').setAttribute('aria-label',t('close'));
+}
+const priceUrl=(p,sid,src)=>{const kn=sname(sid,'ko'),med=p.id<100;return 'https://www.google.com/search?q='+encodeURIComponent(src==='gu'?`강남언니 ${kn} ${p.a}`:`${kn} ${p.a} ${med?(p.k==='ps'?'성형외과 ':'피부과 '):''}가격 이벤트`)};
+
+/* ---------- real clinic directory (HIRA public data) ---------- */
+const KC=window.KBC||{rows:[]};let CL={q:'',gu:'all',f:'all',sp:false,n:40};
+function renderClinics(){
+  const gus=[...new Set(KC.rows.map(r=>r[1]))].sort((a,b)=>(a.includes(' ')-b.includes(' '))||a.localeCompare(b,'ko'));
+  $('cgu').innerHTML=`<option value="all">${t('guAll')}</option>`+gus.map(g=>`<option ${g===CL.gu?'selected':''}>${esc(g)}</option>`).join('');
+  $('cf').innerHTML=[['all','fAll'],['derm','fDerm'],['ps','fPs']].map(([k,n])=>`<option value="${k}" ${k===CL.f?'selected':''}>${t(n)}</option>`).join('');
+  $('cgu').setAttribute('aria-label',t('area'));$('cf').setAttribute('aria-label',t('fAll'));
+  $('csp').checked=CL.sp;$('cq').value=CL.q;
+  $('clSub').textContent=t('clSub',KC.rows.length.toLocaleString('en-US'));
+  renderClList();
+}
+function renderClList(){
+  const q=nz(CL.q),g=x=>encodeURIComponent(x),A='target="_blank" rel="noopener"';
+  const hit=KC.rows.filter(r=>(CL.gu==='all'||r[1]===CL.gu)&&(CL.f==='all'||(CL.f==='derm'?r[8]>=0:r[9]>=0))&&(!CL.sp||(CL.f==='ps'?r[9]>0:CL.f==='derm'?r[8]>0:r[8]>0||r[9]>0))&&(!q||nz(r[0]+r[1]+r[2]).includes(q)));
+  $('clRes').innerHTML=`<div class="sv"><div class="svh"><h2>${t('nFound',hit.length.toLocaleString('en-US'))}</h2><span class="sub">${t('noPrice')}</span></div><ul class="rws">${hit.slice(0,CL.n).map(r=>`<li class="rw"><div class="rn"><b>${esc(r[0])}${r[8]>0?`<span class="tagm">${t('spDn',r[8])}</span>`:''}${r[9]>0?`<span class="tagm">${t('spPn',r[9])}</span>`:''}</b><span>${esc(r[3])}</span><span>${[r[8]>=0?t('fDerm'):'',r[9]>=0?t('fPs'):'',esc(r[4])].filter(Boolean).join(' · ')}</span></div><div class="ext"><a href="https://map.naver.com/p/search/${g(r[0]+' '+r[2])}" ${A}>${t('nmap')}</a><a href="https://www.google.com/maps/search/?api=1&query=${g(r[0]+' '+r[3])}" ${A}>${t('gmap')}</a>${/^https?:\/\//.test(r[5])?`<a href="${esc(r[5])}" ${A}>${t('hp')}</a>`:''}</div></li>`).join('')}</ul>${hit.length>CL.n?`<div class="svf"><button class="btn2" id="clMore">${t('more')}</button></div>`:''}${hit.length?'':`<p class="none">${t('none')}</p>`}</div>`;
+}
+
+/* ---------- inquiries ---------- */
+const koWon=n=>(Math.round(n*10)/10).toLocaleString('ko-KR')+'만원';
+const inqMsg=i=>`안녕하세요. ${sname(i.sid,'ko')} 문의드립니다.\n${S.start} 전후로 예약이 가능한지, 가격이 ${koWon(i.v)}(${I.ko['src'+i.src]}) 맞는지 확인 부탁드립니다.`+(ko()?'':`\n저는 외국인 여행자이고, ${LKO[S.lang]} 상담이 가능한지도 알려 주세요.`)+'\n감사합니다.';
+function renderInq(){
+  const tot=S.inq.reduce((a,i)=>a+i.v,0),over=S.budget&&tot>S.budget;
+  $('inqList').innerHTML=S.inq.length?`<div class="sum2${over?' w':''}"><span>${over?t('overB'):t('total')} · ${t('nItems',S.inq.length)}</span><b class="num">${won(tot)}</b></div><ul class="iq">${S.inq.map(i=>{const p=prov(i.pid);
+    return `<li><div class="iqh"><div><b>${sname(i.sid)}</b><span>${esc(pname(p))} · ${ar(p.a)} · ${t('src'+i.src)}</span></div><b class="iqp num">${won(i.v)}</b></div><div class="acts"><button class="btn2" data-copy="${i.id}">${ico('copy')}${t('copyMsg')}</button><a class="btn2" href="${priceUrl(p,i.sid,i.src)}" target="_blank" rel="noopener">${t('pricePage')}${ico('chev')}</a><button class="icb" data-uninq="${i.id}" aria-label="${t('del')}">${ico('trash')}</button><span class="msg" id="cm${i.id}" role="status"></span></div></li>`}).join('')}</ul>`:`<p class="none">${t('inqNone')}</p>`;
+}
+
+/* ---------- planner: a trip itinerary ---------- */
+let pvAll=false,PK={k:'derm',q:'',sid:null};
+const closeOf=(d,p)=>p.sv?1260:closeAt(d);
+const mdOf=d=>{const x=dateOf(d);return (x.getMonth()+1)+'.'+x.getDate()};
+const kico=c=>ico((HC.find(h=>h[0]===c.k)||HC[0])[1]);
+const sidOf=x=>/^\d+$/.test(x)?+x:x;
+const liveItems=()=>S.items.filter(i=>pp(i.p)&&cc(i.c));
+function check(items){
+  const w=new Map(),Ls=sorted(items);
+  const add=(id,m)=>{if(!w.has(id))w.set(id,[]);w.get(id).push(m)};
+  Ls.forEach((it,i)=>{
+    const p=pp(it.p),c=cc(it.c),day=dateOf(it.d).getDay();
+    if(day===0&&!c.sun)add(it.id,t('w1'));
+    else if(it.t<600||it.t+p.m>closeOf(it.d,p))add(it.id,t(p.sv?'w8':'w2'));
+    if(p.dt>0&&it.d+p.dt>S.N)add(it.id,t('w3',p.dt));
+    for(let k=0;k<i;k++){const j=Ls[k],q=pp(j.p),gap=it.d-j.d;
+      if(j.p===it.p&&gap<7&&!p.sv)add(it.id,t('w4'));
+      if(q.dt>=3&&gap<q.dt&&(p.sv?p.c==='makeup'||p.c==='studio':p.dt>=1||p.c!=='care'&&p.c!=='inj'))add(it.id,t('w5',sname(j.p),j.d+q.dt));
+      if(j.p===10&&(it.p===4||it.p===5)&&gap<14)add(it.id,t('w6'));
+    }
+    const pr=Ls[i-1];
+    if(pr&&pr.d===it.d){const need=travel(pr.c,it.c),gap=it.t-(pr.t+pp(pr.p).m);if(gap<need)add(it.id,t('w7',need))}
+  });
+  return w;
+}
+function dayBlock(d,Ls,W){
+  const its=Ls.filter(i=>i.d===d),sum=its.reduce((a,i)=>a+bp(i.c,i.p),0);
+  return `<div class="day"><div class="dayh"><h3>${t('dayN',d)}<span>${dlab(d)}${d===S.N?' · '+t('depDay'):''}</span></h3>${its.length?`<b class="num">${won(sum)}</b>`:''}</div>
+    ${its.length?'':`<p class="empty">${t(d===S.N?'emptyDep':'emptyDay')}</p>`}
+    <ol class="tl">${its.map((i,k)=>{const p=pp(i.p),c=cc(i.c),w=W.get(i.id)||[],nx=its[k+1],mv=nx?travel(i.c,nx.c):0;
+      return `<li><i class="no num">${k+1}</i>
+        <div class="sth"><select class="num" data-k="t" data-id="${i.id}" aria-label="${t('time')}">${slots().map(x=>`<option value="${x}" ${x===i.t?'selected':''}>${hm(x)}</option>`).join('')}</select><select data-k="d" data-id="${i.id}" aria-label="${t('moveDay')}">${days().map(x=>`<option value="${x}" ${x===d?'selected':''}>${t('dayN',x)}</option>`).join('')}</select><button class="icb" data-del="${i.id}" aria-label="${t('del')}">${ico('trash')}</button></div>
+        <div class="stn"><b>${sname(i.p)}</b><span class="num">${won(bp(i.c,i.p))}</span></div>
+        <div class="stp">${kico(c)}<span>${esc(pname(c))} · ${ar(c.a)}</span></div>
+        <div class="stm">${[t('min',p.m),p.sv?'':p.dt?t('recDays',p.dt):t('recNone')].filter(Boolean).join(' · ')}</div>
+        ${w.length?`<ul class="warn">${w.map(m=>`<li>${ico('alert')}<span>${m}</span></li>`).join('')}</ul>`:''}
+        ${mv?`<div class="mvt">${ico('route')}${t('move',mv)}</div>`:''}</li>`}).join('')}
+      <li class="ad"><i class="no">${ico('plus')}</i><button class="btn2" data-addstop="${d}">${t('addStop')}</button></li></ol></div>`;
+}
+function renderPlanner(){
+  S.items=liveItems();
+  if(S.addDay>S.N)S.addDay=S.N;
+  $('nd').textContent=t('nDays',S.N);$('start').value=S.start;
+  const Ls=sorted(S.items),W=check(S.items),cost=Ls.reduce((a,i)=>a+bp(i.c,i.p),0),nw=[...W.values()].reduce((a,x)=>a+x.length,0),ob=!!S.budget&&cost>S.budget;
+  $('range').textContent=`${dlab(1)} – ${dlab(S.N)} · ${t('nightsDays',S.N-1,S.N)}`;
+  $('sum').className='sum2'+(ob?' w':'');
+  $('sum').innerHTML=`<span>${ob?t('overB'):t('sCost')} · ${t('nItems',Ls.length)}</span><b class="num">${won(cost)}</b>${nw?`<small>${ico('alert')}${t('sWarn')} ${nw}</small>`:''}`;
+  const dt=$('dtabs');dt.style.setProperty('--n',Math.min(S.N+1,6));
+  dt.innerHTML=`<button data-day="all" aria-pressed="${pvAll}"><b>${t('allDays')}</b><span class="num">${t('nItems',Ls.length)}</span></button>`+days().map(d=>`<button data-day="${d}" aria-pressed="${!pvAll&&d===S.addDay}" aria-label="${t('dayN',d)} ${dlab(d)}"><b>${t('dayN',d)}</b><span class="num">${mdOf(d)}</span>${Ls.some(i=>i.d===d)?'<i></i>':''}</button>`).join('');
+  $('daysList').innerHTML=(pvAll?days():[S.addDay]).map(d=>dayBlock(d,Ls,W)).join('');
+  drawMap();
+  $('pnote').textContent=autoMsg;$('pnote').hidden=!autoMsg;
+  $('undo').hidden=!prev;
+}
+function drawMap(){
+  const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const Ls=sorted(liveItems()),sel=pvAll?Ls:Ls.filter(i=>i.d===S.addDay);
+  let x0=126.90,x1=127.115,y0=37.488,y1=37.578;
+  if(sel.length){const xs=sel.map(i=>cc(i.c).x),ys=sel.map(i=>cc(i.c).y),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys),hw=Math.max(.032,(b-a)*.75),hh=Math.max(.02,(d-c)*.75);
+    x0=(a+b)/2-hw;x1=(a+b)/2+hw;y0=(c+d)/2-hh;y1=(c+d)/2+hh}
+  const k=Math.cos(37.53*Math.PI/180),sc=Math.min((W-48)/((x1-x0)*k),(H-48)/(y1-y0)),mx=(x0+x1)/2,my=(y0+y1)/2;
+  const X=x=>W/2+(x-mx)*k*sc,Y=y=>H/2-(y-my)*sc,f=n=>n.toFixed(1);
+  const river=RIVER.map(([x,y])=>f(X(x))+','+f(Y(y))).join(' '),rw=Math.max(12,.0095*sc);
+  let h=`<ellipse cx="${f(X(126.988))}" cy="${f(Y(37.551))}" rx="${f(.009*sc)}" ry="${f(.006*sc)}" fill="var(--park)"/><ellipse cx="${f(X(127.0395))}" cy="${f(Y(37.544))}" rx="${f(.006*sc)}" ry="${f(.0035*sc)}" fill="var(--park)"/>`+
+   `<polyline points="${river}" fill="none" stroke="var(--water)" stroke-width="${f(rw)}" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${river}" fill="none" stroke="var(--waterhi)" stroke-width="${f(rw*.28)}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const stops=new Map();sel.forEach((i,n)=>{const a=stops.get(i.c)||[],lb=pvAll?i.d:n+1;if(!a.includes(lb))a.push(lb);stops.set(i.c,a)});
+  const dots=[...stops.keys()].map(id=>[X(cc(id).x),Y(cc(id).y)]),used=new Set(sel.map(i=>cc(i.c).a)),placed=[];
+  const hit=(x,y,w)=>placed.some(([px,py,pw])=>Math.abs(px-x)<(pw+w)/2+4&&Math.abs(py-y)<16)||dots.some(([dx,dy])=>Math.abs(dx-x)<w/2+14&&dy>y-26&&dy<y+14);
+  Object.entries(AXY).sort((a,b)=>used.has(b[0])-used.has(a[0])).forEach(([a,[lx,ly]])=>{const lb=ar(a),ax=X(lx),ay=Y(ly),w=lb.length*(ko()?13:7.2);
+    const pos=[[ax,ay+4],[ax,ay-22],[ax,ay+30],[ax+w/2+20,ay+4],[ax-w/2-20,ay+4]].find(([x,y])=>!hit(x,y,w)&&x-w/2>4&&x+w/2<W-4&&y>16&&y<H-4);
+    if(pos){placed.push([pos[0],pos[1],w]);h+=`<text x="${f(pos[0])}" y="${f(pos[1])}" text-anchor="middle" font-size="12" font-weight="${used.has(a)?600:500}" fill="var(--${used.has(a)?'ink2':'mute'})">${lb}</text>`}});
+  (pvAll?days():[S.addDay]).forEach(d=>{const its=sel.filter(i=>i.d===d);
+    if(its.length>1)h+=`<polyline points="${its.map(i=>f(X(cc(i.c).x))+','+f(Y(cc(i.c).y))).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" ${pvAll?'opacity=".55"':''}/>`});
+  stops.forEach((st,id)=>{const c=cc(id),cx=f(X(c.x)),cy=Y(c.y),lb=st.join('·');
+    h+=`<g><title>${esc(pname(c))}</title><circle cx="${cx}" cy="${f(cy)}" r="12" fill="var(--mint)" stroke="var(--land)" stroke-width="2"/><text class="n" x="${cx}" y="${f(cy+4)}" text-anchor="middle" font-size="${lb.length>2?10:12}" fill="var(--mintink)">${lb}</text></g>`});
+  s.innerHTML=h;
+  const mins=pvAll?0:sel.reduce((a,i,n)=>a+(n?travel(sel[n-1].c,i.c):0),0);
+  $('cap').innerHTML=pvAll?`<span>${ico('route')}<b>${t('allRoute')}</b></span><span class="num">${sel.length?t('nFound',stops.size):t('noStops')}</span>`
+    :`<span>${ico('route')}<b>${t('route',S.addDay)}</b>${dlab(S.addDay)}</span><span class="num">${sel.length?t('stops',stops.size,mins):t('noStops')}</span>`;
+}
+const mapRO=new ResizeObserver(drawMap);mapRO.observe($('svg'));
+
+function nextTime(items,d,c,p){
+  const its=items.filter(i=>i.d===d).sort((a,b)=>a.t-b.t);
+  let x=660;if(its.length){const l=its[its.length-1];x=Math.ceil((l.t+pp(l.p).m+travel(l.c,c))/30)*30}
+  return x+pp(p).m<=closeOf(d,pp(p))?x:null;
+}
+const lastSlot=(items,d)=>{const its=items.filter(i=>i.d===d);return its.length?Math.min(1200,Math.max(...its.map(i=>i.t))+30):660};
+const addStop=(c,p)=>S.items.push({id:S.uid++,d:S.addDay,t:nextTime(S.items,S.addDay,c,p)??lastSlot(S.items,S.addDay),c,p});
+function recommend(){
+  const picks=[];S.concerns.forEach(k=>CONC[k].forEach(p=>picks.push(p)));
+  const key=p=>(pp(p).c==='lift'?10:0)+pp(p).dt;
+  picks.sort((a,b)=>key(b)-key(a));
+  const items=[],skip=[],skipB=[];let uid=S.uid,cost=0;
+  const cnt=w=>[...w.values()].reduce((s,a)=>s+a.length,0);
+  for(const p of picks){let ok=false,money=false;
+    for(let d=1;d<S.N&&!ok;d++){
+      const today=items.filter(i=>i.d===d);if(today.length>=3)continue;
+      const last=today.length?today[today.length-1].c:null;
+      const opts=C.filter(c=>c.o.includes(p)).sort((a,b)=>(last?travel(last,a.id)-travel(last,b.id):0)||bp(a.id,p)-bp(b.id,p));
+      for(const c of opts.slice(0,5)){const x=nextTime(items,d,c.id,p);if(x==null)continue;
+        if(S.budget&&cost+bp(c.id,p)>S.budget){money=true;continue}
+        const it={id:++uid,d,t:x,c:c.id,p};
+        if(cnt(check([...items,it]))===cnt(check(items))){items.push(it);cost+=bp(c.id,p);ok=true;break}}
+    }
+    if(!ok)(money?skipB:skip).push(sname(p));
+  }
+  prev=structuredClone(S.items);S.items=items;S.uid=uid+1;S.addDay=1;pvAll=true;
+  autoMsg=[t('placed',items.length),skip.length?t('skipped',skip.join(', ')):'',skipB.length?t('overSkip',skipB.join(', ')):''].filter(Boolean).join('. ');
+  render();
+}
+
+/* ---------- add-a-stop sheet ---------- */
+const alOf=x=>(AL[x]||'').split('|').filter(a=>a.length>1);
+function searchSv(q){
+  const all=[...svcsOf('derm'),...svcsOf('ps'),...SV.map(x=>x.id)];
+  let m=all.filter(x=>[S.lang,'ko','en'].some(l=>nz(sname(x,l)).includes(q))||alOf(x).some(a=>a.includes(q)));
+  if(!m.length)m=all.filter(x=>alOf(x).some(a=>a!=='리프팅'&&a!=='lifting'&&q.includes(a)));
+  return m;
+}
+function renderSheet(){
+  const d=S.addDay,two=PK.sid!=null,q=nz(PK.q.trim());
+  $('pkT').textContent=two?sname(PK.sid):t('addTo',t('dayN',d));
+  $('pkBack').hidden=!two;$('pkTop').hidden=two;
+  $('pkBack').setAttribute('aria-label',t('allSv'));$('pkX').setAttribute('aria-label',t('close'));
+  if(!two){
+    $('pkCats').innerHTML=HC.map(([k],n)=>`<button class="chip" data-pkk="${k}" aria-pressed="${!q&&PK.k===k}">${D().hc[n]}</button>`).join('');
+    const rows=(q?searchSv(q).slice(0,40):topOf(PK.k)).map(sid=>{const vs=provsFor(sid).map(p=>bp(p.id,sid));return vs.length?{sid,n:vs.length,min:Math.min(...vs)}:null}).filter(Boolean);
+    $('pkBody').innerHTML=rows.length?`<div class="sv"><ul class="ix">${rows.map(r=>`<li><button data-pks="${r.sid}"><span><b>${sname(r.sid)}</b><span>${t('nPlaces',r.n)}</span></span><span class="ixp num">${t('fromV',won(r.min))}</span>${ico('chev')}</button></li>`).join('')}</ul></div>`:`<p class="none">${t('none')}</p>`;
+    return}
+  const p=pp(PK.sid),day=sorted(S.items).filter(i=>i.d===d),last=day[day.length-1];
+  const rows=provsFor(PK.sid).map(c=>({c,v:bp(c.id,PK.sid),r:rating(c.id),mv:last?travel(last.c,c.id):0})).sort((a,b)=>a.v-b.v||b.r.all-a.r.all);
+  $('pkBody').innerHTML=`<p class="sub pkm">${[t('pkWhere'),t('min',p.m),p.sv?'':p.dt?t('recDays',p.dt):t('recNone')].filter(Boolean).join(' · ')}</p><div class="sv"><ul class="ix">${rows.map((r,i)=>`<li><button data-pkp="${r.c.id}"><span><b>${esc(pname(r.c))}${i?'':`<span class="tagm">${t('lowest')}</span>`}</b><span>${ar(r.c.a)} · ★ ${r.r.all.toFixed(1)}${r.mv?' · '+t('fromPrev',r.mv):''}</span></span><span class="ixp num">${won(r.v)}</span>${ico('plus')}</button></li>`).join('')}</ul></div>`;
+  $('pkScroll').scrollTop=0;
+}
+['sheet','autoSheet'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).close()}));
+$('pq').addEventListener('input',e=>{PK.q=e.target.value;renderSheet()});
+
+/* ---------- option sheet (replaces native dropdowns) ---------- */
+let optSel=null;
+function syncPicks(){document.querySelectorAll('select').forEach(s=>{let b=s.nextElementSibling;if(!b||!b.classList.contains('selb')){b=document.createElement('button');b.type='button';b.className='selb';b.setAttribute('aria-haspopup','dialog');b.innerHTML='<span></span>'+ico('chev');s.after(b)}const o=s.options[s.selectedIndex],tx=o?o.textContent:'',lb=((s.getAttribute('aria-label')||'')+' '+tx).trim();if(b.firstChild.textContent!==tx)b.firstChild.textContent=tx;if(b.getAttribute('aria-label')!==lb)b.setAttribute('aria-label',lb)})}
+function openOpt(s){optSel=s;const lab=s.closest('label'),os=[...s.options],g=os.length>10&&os.every(o=>o.textContent.length<=6);
+  $('opT').textContent=s.getAttribute('aria-label')||(lab&&lab.querySelector('span')?lab.querySelector('span').textContent:'');$('opX').setAttribute('aria-label',t('close'));
+  $('opL').className='optl'+(g?' g':'');
+  $('opL').innerHTML=os.map((o,i)=>`<button role="radio" aria-checked="${i===s.selectedIndex}" data-opv="${i}"><span>${o.innerHTML}</span>${i===s.selectedIndex&&!g?ico('check'):''}</button>`).join('');
+  $('optSheet').showModal();const c=$('opL').querySelector('[aria-checked=true]');if(c){c.scrollIntoView({block:'center'});c.focus({preventScroll:true})}}
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('.selb');if(sb){e.preventDefault();openOpt(sb.previousElementSibling);return}
+  const o=e.target.closest('[data-opv]');
+  if(o&&optSel){const s=optSel,i=+o.dataset.opv;$('optSheet').close();if(s.isConnected&&s.selectedIndex!==i){s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}))}syncPicks();return}
+  if(e.target.closest('#opX')||e.target===$('optSheet'))$('optSheet').close()});
+new MutationObserver(syncPicks).observe(document.body,{childList:true,subtree:true});syncPicks();
+
+addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>80),{passive:true});
+/* ---------- events ---------- */
+const copyTo=(txt,el)=>navigator.clipboard.writeText(txt).then(()=>el.textContent=t('copied'),()=>el.textContent=t('copyNo'));
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#clMore,[data-ropt],#pkX,#pkBack,#mintBtn,#auX,[data-pick],[data-back],[data-sort],[data-sq],[data-hc],[data-more],[data-inq],[data-plan],[data-uninq],[data-copy],[data-day],[data-addstop],[data-pkk],[data-pks],[data-pkp],[data-del],[data-con],#dm,#dp,#auto,#copy,#clear,#undo');if(!b)return;
+  const d=b.dataset;
+  if(b.id==='clMore'){CL.n+=40;renderClList();return}
+  if(d.ropt){RP[d.rsid]=d.ropt;renderCompare();return}
+  if(b.id==='mintBtn'){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');$('amsg').textContent='';renderAuto();$('autoSheet').showModal();return}
+  if(b.id==='auX'){$('autoSheet').close();return}
+  if(b.id==='pkX'){$('sheet').close();return}
+  if(b.id==='pkBack'){PK.sid=null;renderSheet();return}
+  if(d.addstop){S.addDay=+d.addstop;PK.sid=null;PK.q='';$('pq').value='';renderSheet();$('sheet').showModal();return}
+  if(d.pkk){PK.k=d.pkk;PK.q='';$('pq').value='';renderSheet();return}
+  if(d.pks){PK.sid=sidOf(d.pks);renderSheet();return}
+  if(d.pkp){autoMsg='';addStop(+d.pkp,PK.sid);$('sheet').close();render();return}
+  if(d.day){pvAll=d.day==='all';if(!pvAll)S.addDay=+d.day;render();return}
+  if(d.pick){S.open=d.pick;render();$('sorts').scrollIntoView({block:'start'});return}
+  if(d.back)S.open=null;
+  else if(d.sort)S.sort=d.sort;
+  else if(d.sq){S.hq=d.sq;$('hq').value=d.sq;S.open=null}
+  else if(d.hc){catOpen=false;S.hc=d.hc;S.open=null;S.hq='';$('hq').value=''}
+  else if(d.more)S.open=S.open===d.more?null:d.more;
+  else if(d.inq){const [pid,sid]=d.inq.split('|'),s=/^\d+$/.test(sid)?+sid:sid,o=offers(+pid,s)[0];S.inq.push({id:S.uid++,pid:+pid,sid:s,v:o.v,src:o.s});}
+  else if(d.plan){const [x,y]=d.plan.split('|');pvAll=false;addStop(+x,sidOf(y));save();location.hash='planner';return}
+  else if(d.uninq)S.inq=S.inq.filter(i=>i.id!==+d.uninq);
+  else if(d.copy){copyTo(inqMsg(S.inq.find(i=>i.id===+d.copy)),$('cm'+d.copy));return}
+  else if(d.del){prev=structuredClone(S.items);S.items=S.items.filter(i=>i.id!==+d.del)}
+  else if(d.con){const k=+d.con;S.concerns=S.concerns.includes(k)?S.concerns.filter(x=>x!==k):[...S.concerns,k];save();$('amsg').textContent='';renderAuto();return}
+  else if(b.id==='dm'){S.N=Math.max(2,S.N-1);S.items.forEach(i=>{if(i.d>S.N)i.d=S.N})}
+  else if(b.id==='dp')S.N=Math.min(14,S.N+1);
+  else if(b.id==='auto'){if(!S.concerns.length){$('amsg').textContent=t('pick');return}recommend();$('autoSheet').close();if(view!=='planner')location.hash='planner';else scrollTo(0,0);return}
+  else if(b.id==='clear'){prev=structuredClone(S.items);S.items=[]}
+  else if(b.id==='undo'){S.items=prev;prev=null}
+  else if(b.id==='copy'){
+    const Ls=sorted(S.items);
+    copyTo(`kobeau · ${t('fromN',dlab(1),S.N)}\n`+days().map(d=>`${t('dayN',d)} ${dlab(d)}\n`+(Ls.filter(i=>i.d===d).map(i=>`  ${hm(i.t)} ${sname(i.p)} · ${pname(cc(i.c))} · ${won(bp(i.c,i.p))}`).join('\n')||'  -')).join('\n'),$('cmsg'));return}
+  autoMsg='';render();
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(['cgu','cf','csp'].includes(el.id)){CL.gu=$('cgu').value;CL.f=$('cf').value;CL.sp=$('csp').checked;CL.n=40;renderClList();return}
+  if(el.id==='lang')S.lang=el.value;
+  else if(el.id==='area')S.area=el.value;
+  else if(el.id==='budget'||el.id==='budget2')S.budget=+el.value;
+  else if(el.id==='sort')S.sort=el.value;
+  else if(el.id==='start'&&el.value)S.start=el.value;
+  else if(el.id==='addDay')S.addDay=+el.value;
+  else if(el.dataset.k){const it=S.items.find(i=>i.id===+el.dataset.id);it[el.dataset.k]=+el.value}
+  else return;
+  render();
+});
+$('hq').value=S.hq;
+$('cq').addEventListener('input',e=>{CL.q=e.target.value;CL.n=40;renderClList()});
+$('hq').addEventListener('input',e=>{S.hq=e.target.value;S.open=null;renderCompare()});
+$('logo').innerHTML=mintSvg({c:0,f:0,a:0})+'kobeau';
+$('logo').addEventListener('click',e=>{e.preventDefault();S.hc='derm';S.hq='';$('hq').value='';S.open=null;S.area='all';catOpen=false;if(location.hash.slice(1)==='compare'||view==='compare'&&!location.hash){render();scrollTo(0,0)}else location.hash='compare'});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
