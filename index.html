@@ -209,8 +209,49 @@ h2{font-size:22px;line-height:30px;font-weight:700;letter-spacing:-.01em;margin:
 .sheet::backdrop{background:rgba(10,16,15,.45)}
 .shh{display:flex;align-items:center;gap:8px;padding:16px 16px 8px 24px}
 .shh b{flex:1;min-width:0;font-size:18px;line-height:26px;font-weight:700}
-.shh #pkBack{margin-left:-12px}
-#pkBack .ic{transform:rotate(180deg)}
+.shh #pkBack,.shh #rvBack{margin-left:-12px}
+#pkBack .ic,#rvBack .ic{transform:rotate(180deg)}
+button.golink{background:none;padding:0}
+.golink .ic{width:16px;height:16px}
+.ext button{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:16px;background:var(--wash);font-size:13px;font-weight:600;color:var(--deep)}
+.ext button:hover{background:color-mix(in srgb,var(--wash) 70%,var(--mint))}
+.ext button.q{background:var(--raised);font-weight:500;color:var(--ink2)}
+.ext button.q:hover{background:var(--raised2);color:var(--ink)}
+.rn .st{color:var(--deep);font-weight:700;letter-spacing:1px}
+.rn .rx{margin:6px 0 0;font-size:15px;line-height:22px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.fld{display:grid;gap:6px;margin-top:16px;min-width:0;font-size:13px;line-height:20px;font-weight:600;color:var(--ink2)}
+.fld>span{padding:0 4px}
+.fld input,.fld textarea,.fld .selb{width:100%;min-width:0;height:48px;border:0;outline:none;border-radius:12px;background:var(--card);padding:0 14px;font:inherit;font-size:16px;font-weight:500;color:var(--ink)}
+.fld textarea{height:auto;min-height:104px;padding:12px 14px;line-height:24px;resize:vertical}
+.fld input:focus-visible,.fld textarea:focus-visible{box-shadow:inset 0 0 0 2px var(--mint)}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--mute);font-weight:400}
+.fld2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rcb{width:100%;height:48px;background:var(--card);cursor:pointer}
+.rcs{margin:0;padding:0 4px;font-size:13px;line-height:20px;font-weight:500;color:var(--mute)}
+.rcs.ok{color:var(--deep)}.rcs.bad{color:var(--warn)}
+#rvRamt{margin:0}#rvRamt:empty{display:none}
+.urw b .tagm,.rn>b .tagm{font-weight:700}
+.stars{display:flex;gap:6px}
+.stars button{width:48px;height:48px;border-radius:12px;background:var(--card);font-size:24px;line-height:1;color:var(--raised2)}
+.stars button[aria-pressed=true]{background:var(--wash);color:var(--deep)}
+.demo{margin:16px 0 0;padding:10px 14px;border-radius:12px;background:var(--raised2);font-size:13px;line-height:20px;color:var(--ink2)}
+.btn1.wide{width:100%;height:52px;margin-top:16px;border-radius:16px;font-size:16px}
+#rvMsg,#rcMsg{margin:8px 4px 0;min-height:20px;color:var(--warn)}
+#rvBody .search{margin-top:4px}
+#rvBody{overflow-x:hidden}
+#rvBody .ix button>span:first-child{min-width:0}
+#rvBody .ix span span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvn{margin:16px 4px 0;justify-items:start}
+.rvn .btn2{background:var(--card)}
+.ur{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.urh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.urh h3{margin:0;font-size:17px;line-height:24px;font-weight:700}
+.urw{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.urw li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:16px;background:var(--raised)}
+.urw li>span{min-width:0}
+.urw b{display:block;font-size:15px;line-height:22px;font-weight:600}
+.urw li>b{flex:none;font-size:17px;font-weight:700}
+.urw small{display:block;font-size:13px;line-height:20px;color:var(--mute)}
 .shb{flex:1;overflow:auto;padding:8px 16px 24px;overscroll-behavior:contain}
 .shb .chips{margin:12px 0 0}
 .shb .sv{padding:16px 20px}
@@ -358,6 +399,7 @@ select{display:none!important}
       <select id="cf"></select>
       <label class="chk"><input type="checkbox" id="csp"><span data-t="spOnly"></span></label>
     </div>
+    <button class="golink" id="rvOpen"><span data-t="rvReport"></span><svg class="ic"><use href="#i-chev"/></svg></button>
     <div id="clRes"></div>
   </section>
 
@@ -405,6 +447,10 @@ select{display:none!important}
   <dialog class="sheet auto" id="optSheet" aria-labelledby="opT">
     <div class="shh"><b id="opT"></b><button class="icb" id="opX"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <div class="shb"><div class="optl" id="opL" role="radiogroup" aria-labelledby="opT"></div></div>
+  </dialog>
+  <dialog class="sheet" id="rvSheet" aria-labelledby="rvT">
+    <div class="shh"><button class="icb" id="rvBack" hidden><svg class="ic"><use href="#i-chev"/></svg></button><b id="rvT"></b><button class="icb" id="rvX"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="shb" id="rvBody"></div>
   </dialog>
   <dialog class="sheet" id="sheet" aria-labelledby="pkT">
     <div class="shh"><button class="icb" id="pkBack" hidden><svg class="ic"><use href="#i-chev"/></svg></button><b id="pkT"></b><button class="icb" id="pkX"><svg class="ic"><use href="#i-x"/></svg></button></div>
@@ -823,17 +869,53 @@ select{display:none!important}
 {"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"botox","o":"주름 1부위 미국산·엘러간","v":119000,"vat":"i","cond":"엘러간","u":"https://gu.clinic/kr/treatment-reservation/wrinkle-botox-seoul-64094b4f2967084b5da28a36"},
 {"s":"hp","c":"세라미크글로벌의원","b":"명동","t":"botox","o":"주름 1부위 미국산·엘러간","v":120000,"vat":"u","cond":"상시 가격","u":"https://myeongdong.ceramiqueclinic.com/products/pricing?category=167"},
 {"s":"hp","c":"명동벤자민피부과의원","b":"명동","t":"botox","o":"주름 1부위 미국산·엘러간","v":180000,"vat":"e","cond":"상시 가격 · 용량 표기 없음","u":"https://benjaminclinicmd.com/bbs/content.php?co_id=nonpay"},
+{"s":"hp","c":"클래스원의원","b":"강남역","t":"onda","o":"100kJ","v":490000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://eventive.kr/classone/2612-1/"},
+{"s":"hp","c":"닥터에버스의원","b":"강남점","t":"onda","o":"100kJ","v":500000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://gangnam.drevers.com/event-month-elasticity_lifting/"},
 {"s":"gu","c":"포에버의원","b":"명동점","t":"onda","o":"100kJ","v":759000,"vat":"i","cond":"이벤트가 · 부위 표기 없음","u":"https://unni.app/events/159932"},
+{"s":"hp","c":"세라미크글로벌의원","b":"명동","t":"onda","o":"100kJ","v":800000,"vat":"u","cond":"상시 가격 · 얼굴 전체","u":"https://myeongdong.ceramiqueclinic.com/products/pricing?category=172"},
+{"s":"hp","c":"데이뷰의원","b":"명동 더프리미엄점","t":"onda","o":"100kJ","v":990000,"vat":"e","cond":"상시 가격 · 얼굴 전체","u":"https://daybeauclinic11.com/branch/procedure_detail.php?code=G092753"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"onda","o":"100kJ","v":1090000,"vat":"i","cond":"상시 가격","u":"https://gu.clinic/kr/treatment-reservation/onda-lifting-seoul-668fb09e4029cae8849bc8cc"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"onda","o":"10kJ","v":10000,"vat":"e","cond":"1회 체험가 · 12.31까지","u":"https://www.toxnfill1.com/eventServiceInfo.php?c=2833","f":1},
+{"s":"hp","c":"예쁨주의쁨의원","b":"강남본점","t":"onda","o":"10kJ","v":19000,"vat":"e","cond":"첫 방문·1회 한정 · 1.3까지","u":"https://sinnonhyeon.ppeum.com/selectSurgery","f":1},
 {"s":"gu","c":"이레라움의원","b":"논현역","t":"onda","o":"10kJ","v":49000,"vat":"i","cond":"이벤트가 · 부위 표기 없음 · 마취비 포함 · 첫 방문·1회 한정 3.5만원","u":"https://unni.app/events/171875"},
+{"s":"hp","c":"오벨피부과의원","b":"논현동","t":"onda","o":"10kJ","v":100000,"vat":"e","cond":"상시 가격 · 줄 수에 따라 추가","u":"https://auvelclinic.com/nonpay/"},
 {"s":"gu","c":"온리프의원","b":"강남역","t":"onda","o":"10kJ","v":109000,"vat":"i","cond":"이벤트가 · 부위 표기 없음","u":"https://unni.app/events/131254"},
+{"s":"hp","c":"데이뷰의원","b":"명동 더프리미엄점","t":"onda","o":"10kJ","v":120000,"vat":"e","cond":"상시 가격","u":"https://daybeauclinic11.com/branch/procedure_detail.php?code=G092753"},
+{"s":"hp","c":"아이디병원 피부과","b":"신사","t":"onda","o":"10kJ","v":120000,"vat":"e","cond":"상시 가격","u":"https://www.idskin.co.kr/board/notice/view/wid/43/bid/11690/page/1"},
 {"s":"gu","c":"지유클리닉","b":"강남본점 · 신논현역","t":"onda","o":"20kJ","v":200000,"vat":"i","cond":"첫 방문·1회 한정","u":"https://unni.app/events/98060","f":1},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"onda","o":"20kJ","v":200000,"vat":"i","cond":"1회 체험가","u":"https://gu.clinic/kr/treatment-reservation/onda-lifting-seoul-668fb09e4029cae8849bc8cc","f":1},
+{"s":"hp","c":"예쁨주의쁨의원","b":"강남본점","t":"onda","o":"20kJ","v":240000,"vat":"e","cond":"상시 가격","u":"https://sinnonhyeon.ppeum.com/selectSurgery"},
+{"s":"hp","c":"유앤아이의원","b":"강남점","t":"onda","o":"30kJ","v":89000,"vat":"e","cond":"첫 방문·1회 한정 · 12.31까지","u":"https://www.uni114.co.kr/event/","f":1},
 {"s":"gu","c":"포에버의원","b":"명동점","t":"onda","o":"30kJ","v":110000,"vat":"i","cond":"첫 방문·1회 한정 · 부위 표기 없음","u":"https://unni.app/events/159932","f":1},
+{"s":"hp","c":"예쁨주의쁨의원","b":"강남본점","t":"onda","o":"40kJ","v":390000,"vat":"e","cond":"이벤트가","u":"https://sinnonhyeon.ppeum.com/selectSurgery"},
+{"s":"hp","c":"닥터쁘띠의원","b":"홍대점","t":"onda","o":"50kJ","v":350000,"vat":"e","cond":"이벤트가 · 사전 예약 필요","u":"https://drpetithongdae.com/ko/offers/onda-contouring/"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"onda","o":"50kJ","v":399000,"vat":"e","cond":"이벤트가 · 넥라인 포함","u":"https://www.toxnfill1.com/detail.php?c=3631&i=31337"},
+{"s":"hp","c":"닥터에버스의원","b":"강남점","t":"onda","o":"50kJ","v":400000,"vat":"e","cond":"이벤트가 · 12.31까지 · 첫 방문·1회 한정 25만원","u":"https://gangnam.drevers.com/event-month-elasticity_lifting/"},
+{"s":"hp","c":"세라미크글로벌의원","b":"명동","t":"onda","o":"50kJ","v":400000,"vat":"u","cond":"상시 가격 · 이중턱","u":"https://myeongdong.ceramiqueclinic.com/products/pricing?category=172"},
+{"s":"hp","c":"데이뷰의원","b":"명동 더프리미엄점","t":"onda","o":"50kJ","v":590000,"vat":"e","cond":"상시 가격 · 이중턱","u":"https://daybeauclinic11.com/branch/procedure_detail.php?code=G092753"},
 {"s":"gu","c":"포에버의원","b":"명동점","t":"onda","o":"60kJ","v":230000,"vat":"i","cond":"첫 방문·1회 한정 · 부위 표기 없음","u":"https://unni.app/events/159932","f":1},
 {"s":"gu","c":"청담디어의원","b":"압구정로데오역","t":"onda","o":"60kJ","v":250000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/116906"},
 {"s":"gu","c":"압구정리앤스타의원","b":"압구정로데오역","t":"onda","o":"60kJ","v":290000,"vat":"i","cond":"재방문가 · 부위 표기 없음 · 첫 방문·1회 한정 21.9만원","u":"https://unni.app/events/147104"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"onda","o":"60kJ","v":299000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://www.toxnfill1.com/eventServiceInfo.php?c=2833"},
 {"s":"gu","c":"아비쥬의원","b":"강남점","t":"onda","o":"60kJ","v":319000,"vat":"i","cond":"이벤트가 · 부위 표기 없음 · 12.31까지","u":"https://unni.app/events/175229"},
+{"s":"hp","c":"리엔장성형외과의원","b":"강남역","t":"onda","o":"60kJ","v":360000,"vat":"u","cond":"첫 방문·1회 한정 · 부위 표기 없음 · 12.31까지","u":"https://gangnam.lienjang.com/event","f":1},
+{"s":"hp","c":"예쁨주의쁨의원","b":"강남본점","t":"onda","o":"60kJ","v":490000,"vat":"e","cond":"이벤트가 · 첫 방문·1회 한정 19만원","u":"https://sinnonhyeon.ppeum.com/selectSurgery"},
+{"s":"hp","c":"유앤아이의원","b":"강남점","t":"onda","o":"60kJ","v":490000,"vat":"e","cond":"이벤트가 · 부위 표기 없음 · 12.31까지 · 첫 방문·1회 한정 32만원","u":"https://www.uni114.co.kr/event/"},
 {"s":"gu","c":"지유클리닉","b":"강남본점 · 신논현역","t":"onda","o":"60kJ","v":690000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/98060"},
+{"s":"hp","c":"닥터스피부과의원","b":"신사점","t":"onda","o":"60kJ","v":690000,"vat":"u","cond":"이벤트가 · 12.31까지","u":"https://sinsa.doctors365.co.kr/procedure/view/91"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"onda","o":"60kJ","v":690000,"vat":"i","cond":"상시 가격","u":"https://gu.clinic/kr/treatment-reservation/onda-lifting-seoul-668fb09e4029cae8849bc8cc"},
+{"s":"hp","c":"명동벤자민피부과의원","b":"명동","t":"onda","o":"60kJ","v":900000,"vat":"e","cond":"상시 가격","u":"https://benjaminclinicmd.com/bbs/content.php?co_id=nonpay"},
+{"s":"hp","c":"클래스원의원","b":"강남역","t":"onda","o":"70kJ","v":259000,"vat":"e","cond":"1회 체험가 · 12.31까지","u":"https://eventive.kr/classone/2612-1/","f":1},
+{"s":"hp","c":"닥터쁘띠의원","b":"홍대점","t":"onda","o":"70kJ","v":450000,"vat":"e","cond":"이벤트가 · 사전 예약 필요","u":"https://drpetithongdae.com/ko/offers/onda-contouring/"},
 {"s":"gu","c":"압구정리앤스타의원","b":"압구정로데오역","t":"onda","o":"80kJ","v":289000,"vat":"i","cond":"첫 방문·1회 한정 · 부위 표기 없음","u":"https://unni.app/events/147104","f":1},
+{"s":"hp","c":"닥터에버스의원","b":"강남점","t":"onda","o":"80kJ","v":450000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://gangnam.drevers.com/event-month-elasticity_lifting/"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"onda","o":"80kJ","v":499000,"vat":"e","cond":"이벤트가","u":"https://www.toxnfill1.com/eventServiceInfo.php?c=4363"},
+{"s":"hp","c":"예쁨주의쁨의원","b":"강남본점","t":"onda","o":"80kJ","v":590000,"vat":"e","cond":"이벤트가","u":"https://sinnonhyeon.ppeum.com/selectSurgery"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"onda","o":"80kJ","v":590000,"vat":"i","cond":"이벤트가 · 12.31까지","u":"https://gu.clinic/kr/treatment-reservation/december-event-seoul-6b0e25d1260d8e3b9f27f6f7"},
+{"s":"hp","c":"세라미크글로벌의원","b":"명동","t":"onda","o":"80kJ","v":600000,"vat":"u","cond":"상시 가격 · 이중턱+하관","u":"https://myeongdong.ceramiqueclinic.com/products/pricing?category=172"},
+{"s":"hp","c":"명동벤자민피부과의원","b":"명동","t":"onda","o":"80kJ","v":770000,"vat":"i","cond":"이벤트가","u":"https://benjaminclinicmd.com/theme/benjamin/sub/event.php?cat=lifting"},
+{"s":"hp","c":"헤브피부과의원","b":"신사","t":"onda","o":"80kJ","v":770000,"vat":"i","cond":"이벤트가 · 예상 견적가","u":"https://seoul.hevclinic.com/?idx=c68fec761e26f2/c691e7a4c35cd1&view_id=6ad5d378669f3z"},
+{"s":"hp","c":"호안의원","b":"한남동","t":"onda","o":"80kJ","v":880000,"vat":"u","cond":"상시 가격","u":"https://hoan.clinic/notice/%ec%8b%9c%ec%88%a0-%eb%b9%84%ec%9a%a9-%ec%95%88%eb%82%b4/"},
 {"s":"gu","c":"하이즈의원","b":"압구정로데오역","t":"onda","o":"90kJ","v":549000,"vat":"i","cond":"재방문가 · 첫 방문·1회 한정 27.5만원","u":"https://unni.app/events/111941"},
 {"s":"gu","c":"너와의원","b":"강남역","t":"xerf","o":"100샷","v":220000,"vat":"i","cond":"이벤트가 · 마취비 포함","u":"https://unni.app/events/169216"},
 {"s":"gu","c":"루비의원","b":"양재점","t":"xerf","o":"100샷","v":295000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/102730"},
@@ -841,54 +923,117 @@ select{display:none!important}
 {"s":"gu","c":"너와의원","b":"강남역","t":"xerf","o":"200샷","v":440000,"vat":"i","cond":"이벤트가 · 마취비 포함","u":"https://unni.app/events/169216"},
 {"s":"gu","c":"청담리오베의원","b":"압구정로데오역","t":"xerf","o":"300샷","v":649000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/171201"},
 {"s":"gu","c":"더나의원","b":"강남역","t":"xerf","o":"300샷","v":759000,"vat":"i","cond":"이벤트가 · 마취비 포함","u":"https://unni.app/events/159924"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"xerf","o":"300샷","v":790000,"vat":"e","cond":"상시 가격","u":"https://www.toxnfill1.com/detail.php?c=3631&i=39906"},
 {"s":"gu","c":"지유클리닉","b":"강남본점 · 신논현역","t":"xerf","o":"300샷","v":880000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/160913"},
 {"s":"gu","c":"반의원","b":"압구정로데오역","t":"xerf","o":"300샷","v":880000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/129906"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"xerf","o":"300샷","v":880000,"vat":"i","cond":"이벤트가 · 12.31까지","u":"https://gu.clinic/kr/treatment-reservation/december-event-seoul-6b0e25d1260d8e3b9f27f6f7"},
+{"s":"hp","c":"클래스원의원","b":"강남역","t":"xerf","o":"300샷","v":890000,"vat":"e","cond":"1회 체험가 · 12.31까지","u":"https://eventive.kr/classone/2612-1/","f":1},
+{"s":"hp","c":"명동벤자민피부과의원","b":"명동","t":"xerf","o":"300샷","v":990000,"vat":"i","cond":"이벤트가","u":"https://benjaminclinicmd.com/theme/benjamin/sub/event.php?cat=lifting"},
+{"s":"hp","c":"닥터에버스의원","b":"강남점","t":"xerf","o":"300샷","v":1190000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://gangnam.drevers.com/event-month-elasticity_lifting/"},
+{"s":"hp","c":"오벨피부과의원","b":"논현동","t":"xerf","o":"300샷","v":1700000,"vat":"e","cond":"상시 가격","u":"https://auvelclinic.com/nonpay/"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"xerf","o":"600샷","v":990000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://www.toxnfill1.com/eventServiceInfo.php?c=2833"},
 {"s":"gu","c":"청담리오베의원","b":"압구정로데오역","t":"xerf","o":"600샷","v":1188000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/171201"},
 {"s":"gu","c":"더나의원","b":"강남역","t":"xerf","o":"600샷","v":1518000,"vat":"i","cond":"이벤트가 · 마취비 포함","u":"https://unni.app/events/159924"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"xerf","o":"600샷","v":1590000,"vat":"i","cond":"이벤트가","u":"https://gu.clinic/kr/treatment-reservation/xerf-seoul-6a3dfc7178436c0838fbfd72"},
 {"s":"gu","c":"반의원","b":"압구정로데오역","t":"xerf","o":"600샷","v":1680000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/129906"},
+{"s":"hp","c":"닥터스피부과의원","b":"신사점","t":"xerf","o":"600샷","v":1690000,"vat":"u","cond":"이벤트가 · 얼굴~목 · 12.31까지","u":"https://sinsa.doctors365.co.kr/procedure/view/1982"},
+{"s":"hp","c":"명동벤자민피부과의원","b":"명동","t":"xerf","o":"600샷","v":1760000,"vat":"i","cond":"이벤트가","u":"https://benjaminclinicmd.com/theme/benjamin/sub/event.php?cat=lifting"},
+{"s":"hp","c":"닥터에버스의원","b":"강남점","t":"xerf","o":"600샷","v":1890000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://gangnam.drevers.com/event-month-elasticity_lifting/"},
+{"s":"hp","c":"호안의원","b":"한남동","t":"xerf","o":"600샷","v":2420000,"vat":"u","cond":"상시 가격","u":"https://hoan.clinic/notice/%ec%8b%9c%ec%88%a0-%eb%b9%84%ec%9a%a9-%ec%95%88%eb%82%b4/"},
 {"s":"gu","c":"루비의원","b":"명동역","t":"oligio","o":"100샷","v":99000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/22255"},
 {"s":"gu","c":"바바성형외과의원","b":"강남역","t":"oligio","o":"300샷","v":250000,"vat":"i","cond":"이벤트가 · AI 분석·진단 포함 · 개원 특가","u":"https://unni.app/events/170291"},
 {"s":"gu","c":"루비의원","b":"명동역","t":"oligio","o":"300샷","v":264000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/22255"},
 {"s":"gu","c":"예쁜얼굴의원","b":"논현역","t":"oligio","o":"300샷","v":295000,"vat":"i","cond":"재방문가 · 첫 방문·1회 한정 27.5만원","u":"https://unni.app/events/43414"},
 {"s":"gu","c":"4월31일성형외과의원","b":"학동역","t":"oligio","o":"300샷","v":297000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/85979"},
 {"s":"gu","c":"우아성형외과의원","b":"신논현역","t":"oligio","o":"300샷","v":297000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/47326"},
+{"s":"hp","c":"닥터에버스의원","b":"강남점","t":"oligio","o":"300샷","v":320000,"vat":"e","cond":"이벤트가 · 12.31까지 · 첫 방문·1회 한정 23만원(올리지오·볼뉴머 택1)","u":"https://gangnam.drevers.com/event-month-elasticity_lifting/"},
 {"s":"gu","c":"오앤의원","b":"강남역","t":"oligio","o":"300샷","v":550000,"vat":"i","cond":"이벤트가 · AI 분석·진단 포함 · 첫 방문·1회 한정 27.5만원","u":"https://unni.app/events/71030"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"oligio","o":"300샷","v":550000,"vat":"i","cond":"이벤트가","u":"https://gu.clinic/kr/treatment-reservation/oligio-seoul-64094b4e2967084b5da28928"},
 {"s":"gu","c":"루비의원","b":"명동역","t":"oligio","o":"600샷","v":484000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/22255"},
 {"s":"gu","c":"바바성형외과의원","b":"강남역","t":"oligio","o":"600샷","v":500000,"vat":"i","cond":"이벤트가 · AI 분석·진단 포함 · 개원 특가","u":"https://unni.app/events/170291"},
 {"s":"gu","c":"예쁜얼굴의원","b":"논현역","t":"oligio","o":"600샷","v":550000,"vat":"i","cond":"재방문가","u":"https://unni.app/events/43414"},
 {"s":"gu","c":"오앤의원","b":"강남역","t":"oligio","o":"600샷","v":770000,"vat":"i","cond":"이벤트가 · AI 분석·진단 포함","u":"https://unni.app/events/71030"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"oligio","o":"600샷","v":1100000,"vat":"i","cond":"이벤트가","u":"https://gu.clinic/kr/treatment-reservation/oligio-seoul-64094b4e2967084b5da28928"},
+{"s":"hp","c":"유앤아이의원","b":"강남점","t":"inmode","o":"FORMA 얼굴 전체","v":99000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://www.uni114.co.kr/event/"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"inmode","o":"FORMA 얼굴 전체","v":129000,"vat":"e","cond":"상시 가격","u":"https://www.toxnfill1.com/detail.php?c=3631&i=22725"},
+{"s":"hp","c":"데이뷰의원","b":"명동 더프리미엄점","t":"inmode","o":"FORMA 얼굴 전체","v":150000,"vat":"e","cond":"상시 가격 · 10분","u":"https://daybeauclinic11.com/branch/procedure_detail.php?code=G879140"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"inmode","o":"FORMA 얼굴 전체","v":150000,"vat":"i","cond":"상시 가격","u":"https://gu.clinic/kr/treatment-reservation/inmode-seoul-6423f117c219144110af1903"},
 {"s":"gu","c":"유앤아이의원","b":"명동점","t":"inmode","o":"FORMA 얼굴 전체","v":152900,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/78681"},
+{"s":"hp","c":"샤인빔의원","b":"노원점","t":"inmode","o":"FORMA 얼굴 전체","v":159000,"vat":"u","cond":"이벤트가","u":"https://nowon.shinebeam.co.kr/index.php/price/price_view/?topId=41&categoryId=170&middleId=4648"},
 {"s":"gu","c":"픽셀랩성형외과의원","b":"강남역","t":"inmode","o":"FORMA 얼굴 전체","v":169000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/29425"},
+{"s":"hp","c":"닥터쁘띠의원","b":"홍대점","t":"inmode","o":"FORMA 얼굴 전체","v":190000,"vat":"e","cond":"상시 가격","u":"https://drpetithongdae.com/ko/pricing/"},
+{"s":"hp","c":"명동벤자민피부과의원","b":"명동","t":"inmode","o":"FORMA 얼굴 전체","v":250000,"vat":"e","cond":"상시 가격","u":"https://benjaminclinicmd.com/bbs/content.php?co_id=nonpay"},
 {"s":"gu","c":"엔디어트의원","b":"압구정역","t":"inmode","o":"FX 1부위","v":27500,"vat":"i","cond":"첫 방문·1회 한정","u":"https://unni.app/events/84088","f":1},
 {"s":"gu","c":"유앤아이의원","b":"명동점","t":"inmode","o":"FX 1부위","v":27500,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/78681"},
+{"s":"hp","c":"닥터에버스의원","b":"강남점","t":"inmode","o":"FX 1부위","v":45000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://gangnam.drevers.com/event-month-elasticity_lifting/"},
+{"s":"hp","c":"유앤아이의원","b":"강남점","t":"inmode","o":"FX 1부위","v":45000,"vat":"e","cond":"이벤트가 · 12.31까지 · 첫 방문·1회 한정 9,900원","u":"https://www.uni114.co.kr/event/"},
+{"s":"hp","c":"예쁨주의쁨의원","b":"강남본점","t":"inmode","o":"FX 1부위","v":49000,"vat":"e","cond":"상시 가격","u":"https://sinnonhyeon.ppeum.com/selectSurgery"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"inmode","o":"FX 1부위","v":49000,"vat":"i","cond":"상시 가격 · mini 핸드피스","u":"https://gu.clinic/kr/treatment-reservation/inmode-seoul-6423f117c219144110af1903"},
 {"s":"gu","c":"온리프의원","b":"강남역","t":"inmode","o":"FX 1부위","v":55000,"vat":"i","cond":"이벤트가 · 이중턱","u":"https://unni.app/events/17713"},
 {"s":"gu","c":"플래너성형외과의원","b":"강남역","t":"inmode","o":"FX 1부위","v":55000,"vat":"i","cond":"이벤트가 · FX 또는 FORMA 택1 · 12.31까지","u":"https://unni.app/events/15845"},
+{"s":"hp","c":"뮤즈의원","b":"강남점","t":"inmode","o":"FX 1부위","v":59000,"vat":"e","cond":"이벤트가","u":"https://gangnam.museclinic.co.kr/ko/treatments?category=c1&subcategory=c1/p7"},
+{"s":"hp","c":"닥터쁘띠의원","b":"홍대점","t":"inmode","o":"FX 1부위","v":69000,"vat":"e","cond":"상시 가격","u":"https://drpetithongdae.com/ko/pricing/"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"inmode","o":"FX 1부위","v":69000,"vat":"e","cond":"상시 가격 · 첫 방문·1회 한정 9,000원","u":"https://www.toxnfill1.com/detail.php?c=3631&i=22725"},
+{"s":"hp","c":"데이뷰의원","b":"명동 더프리미엄점","t":"inmode","o":"FX 1부위","v":150000,"vat":"e","cond":"상시 가격 · 이중턱 · 10분","u":"https://daybeauclinic11.com/branch/procedure_detail.php?code=G879140"},
 {"s":"gu","c":"유앤아이의원","b":"잠실점","t":"inmode","o":"FX 얼굴 전체","v":38500,"vat":"i","cond":"첫 방문·1회 한정 · FX 또는 FORMA 택1","u":"https://unni.app/events/81196","f":1},
 {"s":"gu","c":"온리프의원","b":"강남역","t":"inmode","o":"FX 얼굴 전체","v":63900,"vat":"i","cond":"이벤트가 · FX 또는 FORMA 택1","u":"https://unni.app/events/17713"},
 {"s":"gu","c":"유앤아이의원","b":"명동점","t":"inmode","o":"FX 얼굴 전체","v":77000,"vat":"i","cond":"이벤트가 · 첫 방문·1회 한정 4.95만원","u":"https://unni.app/events/78681"},
+{"s":"hp","c":"닥터에버스의원","b":"강남점","t":"inmode","o":"FX 얼굴 전체","v":85000,"vat":"e","cond":"이벤트가 · 12.31까지 · 평일·카톡 친구 4.5만원","u":"https://gangnam.drevers.com/event-month-elasticity_lifting/"},
 {"s":"gu","c":"엔디어트의원","b":"압구정역","t":"inmode","o":"FX 얼굴 전체","v":97900,"vat":"i","cond":"이벤트가 · 기본 레벨 · 10분 이상","u":"https://unni.app/events/84088"},
+{"s":"hp","c":"유앤아이의원","b":"강남점","t":"inmode","o":"FX 얼굴 전체","v":99000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://www.uni114.co.kr/event/"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"inmode","o":"FX 얼굴 전체","v":119000,"vat":"i","cond":"상시 가격","u":"https://gu.clinic/kr/treatment-reservation/inmode-seoul-6423f117c219144110af1903"},
+{"s":"hp","c":"예쁨주의쁨의원","b":"강남본점","t":"inmode","o":"FX 얼굴 전체","v":135000,"vat":"e","cond":"상시 가격 · FX 또는 FORMA 택1","u":"https://sinnonhyeon.ppeum.com/selectSurgery"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"inmode","o":"FX 얼굴 전체","v":149000,"vat":"e","cond":"상시 가격 · 화·수·목 한정 7.9만원","u":"https://www.toxnfill1.com/detail.php?c=3631&i=22725"},
+{"s":"hp","c":"데이뷰의원","b":"명동 더프리미엄점","t":"inmode","o":"FX 얼굴 전체","v":150000,"vat":"e","cond":"상시 가격 · 10분","u":"https://daybeauclinic11.com/branch/procedure_detail.php?code=G879140"},
 {"s":"gu","c":"플래너성형외과의원","b":"강남역","t":"inmode","o":"FX 얼굴 전체","v":154000,"vat":"i","cond":"이벤트가 · FX 또는 FORMA 택1 · 12.31까지","u":"https://unni.app/events/15845"},
 {"s":"gu","c":"픽셀랩성형외과의원","b":"강남역","t":"inmode","o":"FX 얼굴 전체","v":169000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/29425"},
+{"s":"hp","c":"샤인빔의원","b":"노원점","t":"inmode","o":"FX 얼굴 전체","v":179000,"vat":"u","cond":"이벤트가 · mini 핸드피스 · 팩 포함","u":"https://nowon.shinebeam.co.kr/index.php/price/price_view/?topId=41&categoryId=170&middleId=4648"},
+{"s":"hp","c":"닥터쁘띠의원","b":"홍대점","t":"inmode","o":"FX 얼굴 전체","v":190000,"vat":"e","cond":"상시 가격 · 이마 제외","u":"https://drpetithongdae.com/ko/pricing/"},
+{"s":"hp","c":"명동벤자민피부과의원","b":"명동","t":"inmode","o":"FX 얼굴 전체","v":250000,"vat":"e","cond":"상시 가격","u":"https://benjaminclinicmd.com/bbs/content.php?co_id=nonpay"},
 {"s":"gu","c":"유앤아이의원","b":"잠실점","t":"inmode","o":"FX+FORMA 얼굴 전체","v":154000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/81196"},
 {"s":"gu","c":"유앤아이의원","b":"명동점","t":"inmode","o":"FX+FORMA 얼굴 전체","v":165000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/78681"},
+{"s":"hp","c":"뮤즈의원","b":"강남점","t":"inmode","o":"FX+FORMA 얼굴 전체","v":169000,"vat":"e","cond":"이벤트가","u":"https://gangnam.museclinic.co.kr/ko/treatments?category=c1&subcategory=c1/p7"},
+{"s":"hp","c":"닥터에버스의원","b":"강남점","t":"inmode","o":"FX+FORMA 얼굴 전체","v":175000,"vat":"e","cond":"이벤트가 · 12.31까지 · 평일·카톡 친구 12.9만원","u":"https://gangnam.drevers.com/event-month-elasticity_lifting/"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"inmode","o":"FX+FORMA 얼굴 전체","v":249000,"vat":"e","cond":"상시 가격","u":"https://www.toxnfill1.com/detail.php?c=3631&i=22725"},
+{"s":"hp","c":"예쁨주의쁨의원","b":"강남본점","t":"inmode","o":"FX+FORMA 얼굴 전체","v":250000,"vat":"e","cond":"상시 가격 · 이마 제외","u":"https://sinnonhyeon.ppeum.com/selectSurgery"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"inmode","o":"FX+FORMA 얼굴 전체","v":260000,"vat":"i","cond":"상시 가격 · mini 핸드피스","u":"https://gu.clinic/kr/treatment-reservation/inmode-seoul-6423f117c219144110af1903"},
 {"s":"gu","c":"플래너성형외과의원","b":"강남역","t":"inmode","o":"FX+FORMA 얼굴 전체","v":275000,"vat":"i","cond":"이벤트가 · 12.31까지","u":"https://unni.app/events/15845"},
 {"s":"gu","c":"에이트성형외과의원","b":"압구정역","t":"inmode","o":"FX+FORMA 얼굴 전체","v":275000,"vat":"i","cond":"첫 방문·1회 한정 · mini 핸드피스","u":"https://unni.app/events/48980","f":1},
+{"s":"hp","c":"샤인빔의원","b":"노원점","t":"inmode","o":"FX+FORMA 얼굴 전체","v":290000,"vat":"u","cond":"이벤트가 · 팩 포함","u":"https://nowon.shinebeam.co.kr/index.php/price/price_view/?topId=41&categoryId=170&middleId=4648"},
 {"s":"gu","c":"픽셀랩성형외과의원","b":"강남역","t":"inmode","o":"FX+FORMA 얼굴 전체","v":308000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/29425"},
 {"s":"gu","c":"온리프의원","b":"강남역","t":"inmode","o":"FX+FORMA 얼굴 전체","v":330000,"vat":"i","cond":"이벤트가 · 롱타임","u":"https://unni.app/events/17713"},
 {"s":"gu","c":"리파인의원","b":"압구정역","t":"juvelook","o":"1cc","v":40000,"vat":"i","cond":"첫 방문·1회 한정","u":"https://unni.app/events/158799","f":1},
 {"s":"gu","c":"우아성형외과의원","b":"신논현역","t":"juvelook","o":"1cc","v":44000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/43039"},
 {"s":"gu","c":"팅의원","b":"강남역","t":"juvelook","o":"1cc","v":44900,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/172283"},
+{"s":"hp","c":"클래스원의원","b":"강남역","t":"juvelook","o":"1cc","v":49000,"vat":"e","cond":"1회 체험가 · 12.31까지","u":"https://eventive.kr/classone/2612-1/","f":1},
+{"s":"hp","c":"유앤아이의원","b":"강남점","t":"juvelook","o":"1cc","v":49000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://www.uni114.co.kr/event/"},
 {"s":"gu","c":"올리팅성형외과의원","b":"강남역","t":"juvelook","o":"1cc","v":55000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/83771"},
 {"s":"gu","c":"픽셀랩성형외과의원","b":"강남역","t":"juvelook","o":"1cc","v":59000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/72709"},
+{"s":"hp","c":"아이디병원 피부과","b":"신사","t":"juvelook","o":"1cc","v":79000,"vat":"e","cond":"상시 가격","u":"https://www.idskin.co.kr/board/notice/view/wid/43/bid/11690/page/1"},
 {"s":"gu","c":"지유클리닉","b":"강남본점 · 신논현역","t":"juvelook","o":"1cc","v":110000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/84382"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"juvelook","o":"1cc","v":110000,"vat":"i","cond":"상시 가격 · 직접 주입 · 더마샤인 시 +3만원","u":"https://gu.clinic/kr/treatment-reservation/juvelook-seoul-64bdd478c4987cac9e0fa980"},
 {"s":"gu","c":"더끌림산부인과의원","b":"명동역","t":"juvelook","o":"2cc","v":70900,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/106173"},
+{"s":"hp","c":"샤인빔의원","b":"노원점","t":"juvelook","o":"2cc","v":99000,"vat":"u","cond":"이벤트가 · 소분","u":"https://nowon.shinebeam.co.kr/index.php/price/price_view/?topId=41&categoryId=169&middleId=6215"},
 {"s":"gu","c":"리파인의원","b":"압구정역","t":"juvelook","o":"2cc","v":120000,"vat":"i","cond":"첫 방문·1회 한정","u":"https://unni.app/events/158799","f":1},
+{"s":"hp","c":"리엔장성형외과의원","b":"강남역","t":"juvelook","o":"2cc","v":149000,"vat":"u","cond":"첫 방문·1회 한정 · 12.31까지","u":"https://gangnam.lienjang.com/event","f":1},
 {"s":"gu","c":"지유클리닉","b":"강남본점 · 신논현역","t":"juvelook","o":"2cc","v":200000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/84382"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"juvelook","o":"2cc","v":200000,"vat":"i","cond":"상시 가격 · 직접 주입 · 더마샤인 시 +3만원","u":"https://gu.clinic/kr/treatment-reservation/juvelook-seoul-64bdd478c4987cac9e0fa980"},
+{"s":"hp","c":"예쁨주의쁨의원","b":"강남본점","t":"juvelook","o":"2cc","v":250000,"vat":"e","cond":"상시 가격 · 팁값 별도","u":"https://sinnonhyeon.ppeum.com/selectSurgery"},
+{"s":"hp","c":"호안의원","b":"한남동","t":"juvelook","o":"2cc","v":330000,"vat":"u","cond":"상시 가격","u":"https://hoan.clinic/notice/%ec%8b%9c%ec%88%a0-%eb%b9%84%ec%9a%a9-%ec%95%88%eb%82%b4/"},
+{"s":"hp","c":"명동벤자민피부과의원","b":"명동","t":"juvelook","o":"2cc","v":400000,"vat":"e","cond":"상시 가격","u":"https://benjaminclinicmd.com/bbs/content.php?co_id=nonpay"},
+{"s":"hp","c":"닥터쁘띠의원","b":"홍대점","t":"juvelook","o":"3cc","v":350000,"vat":"e","cond":"상시 가격","u":"https://drpetithongdae.com/ko/pricing/"},
 {"s":"gu","c":"팅의원","b":"강남역","t":"juvelook","o":"4cc","v":175000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/172283"},
 {"s":"gu","c":"올리팅성형외과의원","b":"강남역","t":"juvelook","o":"4cc","v":198000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/83771"},
 {"s":"gu","c":"픽셀랩성형외과의원","b":"강남역","t":"juvelook","o":"4cc","v":230000,"vat":"i","cond":"이벤트가 · 남은 용량 적립 가능","u":"https://unni.app/events/72709"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"juvelook","o":"4cc","v":239000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://www.toxnfill1.com/eventServiceInfo.php?c=2833"},
 {"s":"gu","c":"리파인의원","b":"압구정역","t":"juvelook","o":"4cc","v":260000,"vat":"i","cond":"첫 방문·1회 한정","u":"https://unni.app/events/158799","f":1},
 {"s":"gu","c":"지유클리닉","b":"강남본점 · 신논현역","t":"juvelook","o":"4cc","v":360000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/84382"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"juvelook","o":"4cc","v":360000,"vat":"i","cond":"상시 가격 · 직접 주입 · 더마샤인 시 +3만원","u":"https://gu.clinic/kr/treatment-reservation/juvelook-seoul-64bdd478c4987cac9e0fa980"},
+{"s":"hp","c":"세라미크글로벌의원","b":"명동","t":"juvelook","o":"4cc","v":400000,"vat":"u","cond":"상시 가격 · 최저 기준(최고 60만원)","u":"https://myeongdong.ceramiqueclinic.com/non-covered-fee"},
+{"s":"hp","c":"닥터스피부과의원","b":"신사점","t":"juvelook","o":"4cc","v":590000,"vat":"u","cond":"이벤트가 · 수면 프로그램 · 12.31까지","u":"https://sinsa.doctors365.co.kr/procedure/view/1863"},
+{"s":"hp","c":"헤브피부과의원","b":"신사","t":"juvelook","o":"5cc","v":550000,"vat":"i","cond":"이벤트가 · 예상 견적가","u":"https://seoul.hevclinic.com/?idx=c68fec761e26f2/c691e7a4c35cd1&view_id=6ad5d5a19e14fz"},
+{"s":"hp","c":"명동벤자민피부과의원","b":"명동","t":"juvelook","o":"5cc","v":660000,"vat":"i","cond":"이벤트가","u":"https://benjaminclinicmd.com/theme/benjamin/sub/event.php?cat=booster"},
+{"s":"hp","c":"닥터쁘띠의원","b":"홍대점","t":"juvelook","o":"6cc","v":550000,"vat":"e","cond":"상시 가격","u":"https://drpetithongdae.com/ko/pricing/"},
 {"s":"gu","c":"우아성형외과의원","b":"신논현역","t":"juvelook","o":"8cc","v":352000,"vat":"i","cond":"이벤트가","u":"https://unni.app/events/43039"},
 {"s":"gu","c":"픽셀랩성형외과의원","b":"강남역","t":"juvelook","o":"8cc","v":450000,"vat":"i","cond":"이벤트가 · 남은 용량 적립 가능","u":"https://unni.app/events/72709"},
 {"s":"gu","c":"압구정튠의원","b":"압구정역","t":"potenza","o":"얼굴 전체 · 모공팁","v":122200,"vat":"i","cond":"이벤트가 · 샷 수 표기 없음","u":"https://unni.app/events/150611"},
@@ -904,9 +1049,31 @@ select{display:none!important}
 {"s":"gu","c":"광덕안정한방병원","b":"강남점","t":"pico","o":"1회","v":35000,"vat":"i","cond":"이벤트가 · 한방병원","u":"https://unni.app/events/172615"},
 {"s":"gu","c":"명동더그랜드롯데호텔디에이의원","b":"명동역","t":"pico","o":"1회","v":40700,"vat":"i","cond":"이벤트가 · 피코플러스","u":"https://unni.app/events/173129"},
 {"s":"gu","c":"에스리본의원","b":"홍대입구역","t":"pico","o":"1회","v":45000,"vat":"i","cond":"이벤트가 · 피코플러스 · 재생레이저·모델링 포함","u":"https://unni.app/events/157241"},
+{"s":"hp","c":"닥터에버스의원","b":"강남점","t":"pico","o":"1회","v":49000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://gangnam.drevers.com/event-month-toning_pigment/"},
+{"s":"hp","c":"뮤즈의원","b":"강남점","t":"pico","o":"1회","v":49000,"vat":"e","cond":"이벤트가 · 피코슈어·피코플러스","u":"https://gangnam.museclinic.co.kr/ko/treatments?category=c5&subcategory=c5/p30"},
+{"s":"hp","c":"예쁨주의쁨의원","b":"강남본점","t":"pico","o":"1회","v":49000,"vat":"e","cond":"상시 가격 · 1회 체험가 9,900원","u":"https://sinnonhyeon.ppeum.com/selectSurgery"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"pico","o":"1회","v":50000,"vat":"i","cond":"이벤트가 · 피코케어","u":"https://gu.clinic/kr/treatment-reservation/picocare-toning-seoul-64094b4f2967084b5da289a9"},
 {"s":"gu","c":"유앤아이의원","b":"영등포점","t":"pico","o":"1회","v":53900,"vat":"i","cond":"이벤트가 · 모델링팩 포함 · 첫 방문·1회 한정 1.089만원","u":"https://unni.app/events/94939"},
+{"s":"hp","c":"아이디병원 피부과","b":"신사","t":"pico","o":"1회","v":55000,"vat":"e","cond":"이벤트가","u":"https://www.idskin.co.kr/board/idevent/view/wid/114/bid/11539/page/4"},
+{"s":"hp","c":"클래스원의원","b":"강남역","t":"pico","o":"1회","v":59000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://eventive.kr/classone/2612-1/"},
+{"s":"hp","c":"닥터쁘띠의원","b":"홍대점","t":"pico","o":"1회","v":79000,"vat":"e","cond":"상시 가격 · 시트 마스크 포함","u":"https://drpetithongdae.com/ko/pricing/"},
+{"s":"hp","c":"유앤아이의원","b":"강남점","t":"pico","o":"1회","v":79000,"vat":"e","cond":"이벤트가 · 12.31까지 · 첫 방문·1회 한정 2.9만원","u":"https://www.uni114.co.kr/event/"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"pico","o":"1회","v":99000,"vat":"e","cond":"상시 가격","u":"https://www.toxnfill1.com/detail.php?c=3634&i=27583"},
+{"s":"hp","c":"샤인빔의원","b":"노원점","t":"pico","o":"1회","v":120000,"vat":"u","cond":"상시 가격 · 모델링팩 포함","u":"https://nowon.shinebeam.co.kr/index.php/price/price_view/?topId=41&categoryId=165&middleId=3768"},
+{"s":"hp","c":"세라미크글로벌의원","b":"명동","t":"pico","o":"1회","v":150000,"vat":"u","cond":"상시 가격","u":"https://myeongdong.ceramiqueclinic.com/products/pricing?category=175"},
+{"s":"hp","c":"데이뷰의원","b":"명동 더프리미엄점","t":"pico","o":"1회","v":150000,"vat":"e","cond":"상시 가격 · 포토나","u":"https://daybeauclinic11.com/branch/procedure_detail.php?code=G241436"},
 {"s":"gu","c":"리무브의원","b":"신논현역","t":"radiesse","o":"1시린지","v":649000,"vat":"i","cond":"이벤트가 · 용량 표기 없음 · 12.31까지","u":"https://unni.app/events/156478"},
-{"s":"gu","c":"김종서성형외과의원","b":"압구정역","t":"radiesse","o":"1시린지","v":660000,"vat":"i","cond":"이벤트가 · 1.5cc · 희석 스킨부스터","u":"https://unni.app/events/132237"}
+{"s":"hp","c":"닥터에버스의원","b":"강남점","t":"radiesse","o":"1시린지","v":649000,"vat":"e","cond":"이벤트가 · 1.31까지","u":"https://gangnam.drevers.com/event/guerrilla/"},
+{"s":"gu","c":"김종서성형외과의원","b":"압구정역","t":"radiesse","o":"1시린지","v":660000,"vat":"i","cond":"이벤트가 · 1.5cc · 희석 스킨부스터","u":"https://unni.app/events/132237"},
+{"s":"hp","c":"뮤즈의원","b":"강남점","t":"radiesse","o":"1시린지","v":690000,"vat":"e","cond":"이벤트가 · 12월 한정","u":"https://gangnam.museclinic.co.kr/ko/events?category=e24"},
+{"s":"hp","c":"아이디병원 피부과","b":"신사","t":"radiesse","o":"1시린지","v":780000,"vat":"e","cond":"이벤트가","u":"https://www.idskin.co.kr/board/idevent/view/wid/114/bid/11602/page/3"},
+{"s":"hp","c":"닥터스피부과의원","b":"신사점","t":"radiesse","o":"1시린지","v":790000,"vat":"u","cond":"이벤트가 · 표기 1vial · 12.31까지","u":"https://sinsa.doctors365.co.kr/procedure/view/77"},
+{"s":"hp","c":"유앤아이의원","b":"강남점","t":"radiesse","o":"1시린지","v":790000,"vat":"e","cond":"이벤트가 · 12.31까지","u":"https://www.uni114.co.kr/event/"},
+{"s":"hp","c":"톡스앤필의원","b":"강남본점","t":"radiesse","o":"1시린지","v":800000,"vat":"e","cond":"상시 가격 · 표기 1vial","u":"https://www.toxnfill1.com/detail.php?c=3630&i=39902"},
+{"s":"hp","c":"호안의원","b":"한남동","t":"radiesse","o":"1시린지","v":880000,"vat":"u","cond":"상시 가격","u":"https://hoan.clinic/notice/%ec%8b%9c%ec%88%a0-%eb%b9%84%ec%9a%a9-%ec%95%88%eb%82%b4/"},
+{"s":"hp","c":"지유클리닉","b":"강남본점 · 신논현역","t":"radiesse","o":"1시린지","v":890000,"vat":"i","cond":"상시 가격 · 얼굴","u":"https://gu.clinic/kr/treatment-reservation/radiesse-seoul-6687b6c3ea7bc9375688a0b1"},
+{"s":"hp","c":"명동벤자민피부과의원","b":"명동","t":"radiesse","o":"1시린지","v":990000,"vat":"i","cond":"이벤트가 · 표기 1병","u":"https://benjaminclinicmd.com/theme/benjamin/sub/event.php?cat=booster"},
+{"s":"hp","c":"데이뷰의원","b":"명동 더프리미엄점","t":"radiesse","o":"1시린지","v":990000,"vat":"e","cond":"상시 가격","u":"https://daybeauclinic11.com/branch/procedure_detail.php?code=G293342"}
 ]};
 </script>
 <script>/* kobeau translations: UI strings (I) and sample-data strings (D), six languages */
@@ -1292,6 +1459,24 @@ ja:{note2:'病院公式サイトとカンナムオンニで公開されている
 ru:{note2:'Показаны только цены, опубликованные на сайтах клиник и в Gangnam Unni. Цены часто меняются — уточняйте в клинике перед записью. Решение о процедуре принимает врач на консультации.'},
 vi:{note2:'Chỉ hiển thị giá được công bố trên trang web phòng khám và Gangnam Unni. Giá thay đổi thường xuyên, hãy xác nhận với phòng khám trước khi đặt. Việc thực hiện do bác sĩ tư vấn quyết định.'}};
 for(var l in U)Object.assign(KB.I[l],U[l])})();
+
+(function(){var U={
+ko:{rvWrite:'후기 쓰기',rvReport:'후기·가격 제보하기',rvPickH:'어느 병원인가요?',rvPickQ:'병원 이름 검색',rvPickHint:'병원 이름을 두 글자 이상 입력하세요',rvNoHit:'찾는 병원이 목록에 없나요?',rcAdd:'병원 제보하기',rcName:'병원 이름',rcArea:'지역 또는 주소',rcDup:'혹시 이 병원인가요? 이미 목록에 있어요',rcTag:'제보한 병원 · 확인 전',rcNext:'다음',rcNeed:'병원 이름을 입력해 주세요',rvStar:'별점',rvTreat:'받은 시술',rvNone:'선택 안 함',rvOpt:'옵션',rvOptPh:'예: 300샷',rvPaid:'낸 금액 (원)',rvMonth:'방문한 달',rvText:'후기',rvTextPh:'어땠는지 적어 주세요',rvSave:'저장',rvNeed:'별점을 골라 주세요',rvLocal:'시연 버전이라 이 기기에만 저장되고 다른 사람에게는 보이지 않아요',rvLocalS:'이 기기에만 저장',rvMineH:'내가 쓴 후기',rvMy:'내 후기 {0}',urH:'사용자 제보 가격',urSub:'수집한 공개 가격과 따로 보여 드려요. 병원이 확인한 가격이 아니에요',urBtn:'내가 낸 가격 제보'},
+en:{rvWrite:'Write a review',rvReport:'Add a review or price',rvPickH:'Which clinic?',rvPickQ:'Search clinic name',rvPickHint:'Type at least two characters of the clinic name',rvNoHit:'Clinic not in the list?',rcAdd:'Report a clinic',rcName:'Clinic name',rcArea:'Area or address',rcDup:'Is it one of these? Already in the list',rcTag:'Reported · not verified',rcNext:'Next',rcNeed:'Enter the clinic name',rvStar:'Rating',rvTreat:'Treatment',rvNone:'Not specified',rvOpt:'Option',rvOptPh:'e.g. 300 shots',rvPaid:'Amount paid (KRW)',rvMonth:'Month of visit',rvText:'Review',rvTextPh:'How was it?',rvSave:'Save',rvNeed:'Pick a rating',rvLocal:'Demo version: saved on this device only and not visible to anyone else',rvLocalS:'Saved on this device only',rvMineH:'My reviews',rvMy:'My reviews {0}',urH:'Prices reported by users',urSub:'Shown apart from the collected public prices. Not confirmed by the clinic',urBtn:'Report what I paid'},
+zh:{rvWrite:'写评价',rvReport:'提交评价或价格',rvPickH:'是哪家医院？',rvPickQ:'搜索医院名称',rvPickHint:'请输入至少两个字的医院名称',rvNoHit:'列表里没有这家医院？',rcAdd:'提交新医院',rcName:'医院名称',rcArea:'地区或地址',rcDup:'是这家吗？列表里已有',rcTag:'已提交 · 待确认',rcNext:'下一步',rcNeed:'请输入医院名称',rvStar:'评分',rvTreat:'做的项目',rvNone:'不选择',rvOpt:'规格',rvOptPh:'例：300发',rvPaid:'支付金额（韩元）',rvMonth:'到访月份',rvText:'评价',rvTextPh:'请写下您的感受',rvSave:'保存',rvNeed:'请选择评分',rvLocal:'演示版：仅保存在本设备，其他人看不到',rvLocalS:'仅保存在本设备',rvMineH:'我的评价',rvMy:'我的评价 {0}',urH:'用户提交的价格',urSub:'与收集的公开价格分开显示，并非医院确认的价格',urBtn:'提交我支付的价格'},
+ja:{rvWrite:'レビューを書く',rvReport:'レビュー・価格を投稿',rvPickH:'どのクリニックですか？',rvPickQ:'クリニック名で検索',rvPickHint:'クリニック名を2文字以上入力してください',rvNoHit:'リストにありませんか？',rcAdd:'クリニックを追加',rcName:'クリニック名',rcArea:'エリアまたは住所',rcDup:'こちらではありませんか？すでにリストにあります',rcTag:'投稿済み · 未確認',rcNext:'次へ',rcNeed:'クリニック名を入力してください',rvStar:'評価',rvTreat:'受けた施術',rvNone:'選択しない',rvOpt:'オプション',rvOptPh:'例：300ショット',rvPaid:'支払った金額（ウォン）',rvMonth:'来院した月',rvText:'レビュー',rvTextPh:'感想を書いてください',rvSave:'保存',rvNeed:'評価を選んでください',rvLocal:'デモ版のため、この端末にのみ保存され、他の人には表示されません',rvLocalS:'この端末にのみ保存',rvMineH:'自分のレビュー',rvMy:'自分のレビュー {0}',urH:'ユーザー投稿の価格',urSub:'収集した公開価格とは分けて表示します。クリニックが確認した価格ではありません',urBtn:'支払った価格を投稿'},
+ru:{rvWrite:'Написать отзыв',rvReport:'Добавить отзыв или цену',rvPickH:'Какая клиника?',rvPickQ:'Поиск клиники',rvPickHint:'Введите минимум два символа названия',rvNoHit:'Клиники нет в списке?',rcAdd:'Добавить клинику',rcName:'Название клиники',rcArea:'Район или адрес',rcDup:'Возможно, это она? Уже есть в списке',rcTag:'Добавлено · не проверено',rcNext:'Далее',rcNeed:'Введите название клиники',rvStar:'Оценка',rvTreat:'Процедура',rvNone:'Не указано',rvOpt:'Вариант',rvOptPh:'напр. 300 импульсов',rvPaid:'Оплачено (вон)',rvMonth:'Месяц визита',rvText:'Отзыв',rvTextPh:'Как всё прошло?',rvSave:'Сохранить',rvNeed:'Выберите оценку',rvLocal:'Демо-версия: сохраняется только на этом устройстве и не видно другим',rvLocalS:'Только на этом устройстве',rvMineH:'Мои отзывы',rvMy:'Мои отзывы: {0}',urH:'Цены от пользователей',urSub:'Показаны отдельно от собранных публичных цен. Клиникой не подтверждены',urBtn:'Сообщить мою цену'},
+vi:{rvWrite:'Viết đánh giá',rvReport:'Gửi đánh giá hoặc giá',rvPickH:'Phòng khám nào?',rvPickQ:'Tìm tên phòng khám',rvPickHint:'Nhập ít nhất hai ký tự tên phòng khám',rvNoHit:'Không có trong danh sách?',rcAdd:'Thêm phòng khám',rcName:'Tên phòng khám',rcArea:'Khu vực hoặc địa chỉ',rcDup:'Có phải phòng khám này? Đã có trong danh sách',rcTag:'Đã gửi · chưa xác minh',rcNext:'Tiếp',rcNeed:'Hãy nhập tên phòng khám',rvStar:'Xếp hạng',rvTreat:'Liệu trình',rvNone:'Không chọn',rvOpt:'Tùy chọn',rvOptPh:'VD: 300 shot',rvPaid:'Số tiền đã trả (KRW)',rvMonth:'Tháng đến khám',rvText:'Đánh giá',rvTextPh:'Trải nghiệm thế nào?',rvSave:'Lưu',rvNeed:'Hãy chọn số sao',rvLocal:'Bản demo: chỉ lưu trên thiết bị này, người khác không thấy',rvLocalS:'Chỉ lưu trên thiết bị này',rvMineH:'Đánh giá của tôi',rvMy:'Đánh giá của tôi {0}',urH:'Giá do người dùng gửi',urSub:'Hiển thị riêng với giá công khai đã thu thập. Chưa được phòng khám xác nhận',urBtn:'Gửi giá tôi đã trả'}};
+for(var l in U)Object.assign(KB.I[l],U[l])})();
+
+(function(){var U={
+ko:{rcPhoto:'영수증 사진',rcPick:'영수증 찍기 · 사진 고르기',rcHint:'영수증이 있어야 후기를 올릴 수 있어요. 사진은 이 기기 안에서만 읽고 저장하지 않아요',rcReading:'영수증을 읽는 중이에요. 처음에는 30초쯤 걸릴 수 있어요',rcFail:'영수증을 읽지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요',rcNoAmt:'금액을 찾지 못했어요. 영수증 전체가 또렷하게 보이도록 다시 찍어 주세요',rcAmt:'결제 금액을 골라 주세요',rcNameOk:'병원 이름 확인됨',rcNameNo:'영수증에서 병원 이름은 찾지 못했어요',rcNeedR:'영수증 사진을 먼저 올려 주세요',rcOk:'영수증 인증',rcPart:'영수증 금액 확인'},
+en:{rcPhoto:'Receipt photo',rcPick:'Take or choose a receipt photo',rcHint:'A receipt is required to post a review. The photo is read on this device only and is not stored',rcReading:'Reading the receipt. The first time can take about 30 seconds',rcFail:'Could not read the receipt. Check your connection and try again',rcNoAmt:'No amount found. Retake the photo so the whole receipt is sharp',rcAmt:'Choose the amount paid',rcNameOk:'clinic name found',rcNameNo:'clinic name not found on the receipt',rcNeedR:'Add a receipt photo first',rcOk:'Receipt verified',rcPart:'Receipt amount checked'},
+zh:{rcPhoto:'收据照片',rcPick:'拍摄或选择收据照片',rcHint:'需要收据才能发布评价。照片仅在本设备上识别，不会保存',rcReading:'正在识别收据，首次可能需要约30秒',rcFail:'无法识别收据，请检查网络后重试',rcNoAmt:'未找到金额，请重新拍摄，让整张收据清晰可见',rcAmt:'请选择支付金额',rcNameOk:'已确认医院名称',rcNameNo:'收据上未找到医院名称',rcNeedR:'请先上传收据照片',rcOk:'收据已验证',rcPart:'已确认收据金额'},
+ja:{rcPhoto:'レシートの写真',rcPick:'レシートを撮影・写真を選択',rcHint:'レビューの投稿にはレシートが必要です。写真はこの端末内でのみ読み取り、保存しません',rcReading:'レシートを読み取っています。初回は30秒ほどかかることがあります',rcFail:'レシートを読み取れませんでした。接続を確認してもう一度お試しください',rcNoAmt:'金額が見つかりません。レシート全体がはっきり写るように撮り直してください',rcAmt:'支払った金額を選んでください',rcNameOk:'クリニック名を確認',rcNameNo:'レシートにクリニック名が見つかりません',rcNeedR:'先にレシートの写真を追加してください',rcOk:'レシート認証',rcPart:'レシート金額を確認'},
+ru:{rcPhoto:'Фото чека',rcPick:'Сфотографировать или выбрать чек',rcHint:'Для отзыва нужен чек. Фото читается только на этом устройстве и не сохраняется',rcReading:'Читаем чек. В первый раз это может занять около 30 секунд',rcFail:'Не удалось прочитать чек. Проверьте соединение и попробуйте снова',rcNoAmt:'Сумма не найдена. Сфотографируйте чек целиком и чётко',rcAmt:'Выберите оплаченную сумму',rcNameOk:'название клиники найдено',rcNameNo:'название клиники на чеке не найдено',rcNeedR:'Сначала добавьте фото чека',rcOk:'Чек подтверждён',rcPart:'Сумма по чеку'},
+vi:{rcPhoto:'Ảnh hóa đơn',rcPick:'Chụp hoặc chọn ảnh hóa đơn',rcHint:'Cần có hóa đơn để đăng đánh giá. Ảnh chỉ được đọc trên thiết bị này và không được lưu',rcReading:'Đang đọc hóa đơn. Lần đầu có thể mất khoảng 30 giây',rcFail:'Không đọc được hóa đơn. Hãy kiểm tra kết nối và thử lại',rcNoAmt:'Không tìm thấy số tiền. Hãy chụp lại rõ toàn bộ hóa đơn',rcAmt:'Chọn số tiền đã trả',rcNameOk:'đã thấy tên phòng khám',rcNameNo:'không thấy tên phòng khám trên hóa đơn',rcNeedR:'Hãy thêm ảnh hóa đơn trước',rcOk:'Đã xác minh hóa đơn',rcPart:'Đã kiểm tra số tiền'}};
+for(var l in U)Object.assign(KB.I[l],U[l])})();
 </script>
 <script>
 {
@@ -1352,7 +1537,7 @@ const DEF={lang:LANGS.some(l=>l[0]===nl)?nl:'en',N:5,start:ymd(new Date(t0.getFu
  items:[{id:1,d:1,t:660,c:1,p:10},{id:2,d:1,t:840,c:3,p:4},{id:3,d:2,t:660,c:6,p:1},{id:4,d:2,t:720,c:6,p:12},{id:5,d:4,t:900,c:14,p:9}]};
 let S;try{S=JSON.parse(localStorage.getItem('kobeau-v1'))}catch(e){}
 if(!S||!S.items||!S.inq||!I[S.lang])S=structuredClone(DEF);
-S.mint??={c:0,f:0,a:0};if(!['low','rate','rev'].includes(S.sort))S.sort='low';
+S.mint??={c:0,f:0,a:0};S.rv??=[];S.myc??=[];if(!['low','rate','rev'].includes(S.sort))S.sort='low';
 let prev=null,view='compare',autoMsg='';
 const save=()=>{try{localStorage.setItem('kobeau-v1',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -1682,8 +1867,113 @@ function realBlock(sid){
     <div class="ropt" role="group">${v.opts.map(([o,n])=>`<button data-ropt="${esc(o)}" data-rsid="${sid}" aria-pressed="${o===v.cur}">${esc(o)} <span class="num">${n}</span></button>`).join('')}</div>
     ${v.cl.length?'':`<p class="none">${t('none')}</p>`}<ul class="rws">${v.cl.map(a=>`<li class="rw"><div class="rn"><b>${esc(a[0].c)}${a[0].b?`<span class="rb">${esc(a[0].b)}</span>`:''}${nv(a[0])===v.min?`<span class="tagm">${t('lowest')}</span>`:''}</b></div>
       <div class="rpl">${a.map((r,i)=>`<a href="${esc(r.u)}" target="_blank" rel="noopener" class="${i?'':'best'}"><span>${t(RSRC[r.s])}</span><b class="num">${krw(r.v)}</b>${ico('chev')}${r.vat==='e'?`<small>${t('vatEx',krw(nv(r)))}</small>`:r.vat==='u'?`<small>${t('vatU')}</small>`:''}${r.cond?`<small>${esc(r.cond)}</small>`:''}</a>`).join('')}</div></li>`).join('')}</ul>
-    <div class="svf"><span>${t('realNote')}</span></div></div>`;
+    <div class="svf"><span>${t('realNote')}</span></div>${urBlock(realKey(sid))}</div>`;
 }
+/* ---------- reviews, price reports and clinic reports: kept on this device only ---------- */
+let RV={step:'pick',q:'',d:{r:0}};
+const ckOf=r=>r[0]+'|'+r[3],myTag=k=>k.startsWith('my:')?`<span class="tagm">${t('rcTag')}</span>`:'',starS=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const rtName=k=>{realKey(-1);const id=Object.keys(RSID).find(i=>RSID[i]===k);return id?sname(+id):k};
+const rcTag=r=>r.rc?`<span class="tagm">${t(r.rc===2?'rcOk':'rcPart')}</span>`:'';
+/* receipt check: the photo is read on this device with Tesseract.js (loaded on first use) and is never stored or sent */
+let OCR=null;
+const loadOcr=()=>OCR||(OCR=new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';x.onload=()=>ok(window.Tesseract);x.onerror=()=>{OCR=null;x.remove();no(new Error('ocr'))};document.head.append(x)}));
+function parseReceipt(tx,name){
+  const am=new Map();
+  tx.split('\n').forEach(l=>{const key=/합\s*계|결\s*제|금\s*액|총\s*액|받\s*을|청\s*구|total|amount/i.test(l);
+    (l.match(/(?<![\d\-.,])\d[\d,.]*\d(?![\d\-\/:년])/g)||[]).forEach(x=>{const c=/[,.]\d{3}$/.test(x),n=+x.replace(/\D/g,'');if(!c&&!/^\d{4,7}$/.test(x))return;if(n>=1000&&n<=1e8&&(c||key))am.set(n,Math.max(am.get(n)||0,(key?4:0)+(c?2:0)))})});
+  const amts=[...am].sort((a,b)=>b[1]-a[1]||b[0]-a[0]).slice(0,4).map(x=>x[0]),m=tx.match(/(20\d\d)\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*\d{1,2}/);
+  const core=nz(name).replace(/의원|병원|클리닉|피부과|성형외과|점$/g,'');
+  return {amts,v:amts[0]||0,ym:m&&+m[2]>=1&&+m[2]<=12?m[1]+'-'+m[2].padStart(2,'0'):'',nameOk:core.length>=2&&nz(tx).includes(core)};
+}
+function showReceipt(){
+  const st=$('rvRs'),rc=RV.rc;if(!st)return;
+  if(!rc||!rc.amts.length){RV.rc=null;st.className='rcs bad';st.textContent=t('rcNoAmt');$('rvRamt').innerHTML='';return}
+  st.className='rcs ok';st.textContent=t('rcAmt')+' · '+t(rc.nameOk?'rcNameOk':'rcNameNo');
+  $('rvRamt').innerHTML=rc.amts.map(n=>`<button class="chip num" data-ramt="${n}" aria-pressed="${n===rc.v}">${krw(n)}</button>`).join('');
+}
+async function readReceipt(file){
+  const st=$('rvRs'),ck=RV.ck;RV.rc=null;st.className='rcs';st.textContent=t('rcReading');$('rvRamt').innerHTML='';$('rvMsg').textContent='';
+  try{
+    const bmp=await createImageBitmap(file),k=Math.min(1,2000/Math.max(bmp.width,bmp.height)),cv=document.createElement('canvas');
+    cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+    const T=await loadOcr(),{data}=await T.recognize(cv,'kor+eng');
+    if(RV.ck!==ck||RV.step!=='write'||!$('rvRs'))return;
+    RV.rc=parseReceipt(data.text||'',RV.n);
+    if(RV.rc.ym&&$('rvM')&&RV.rc.ym<=$('rvM').max)$('rvM').value=RV.rc.ym;
+  }catch(e){if($('rvRs')){$('rvRs').className='rcs bad';$('rvRs').textContent=t('rcFail')}return}
+  showReceipt();
+}
+const ymD=x=>(x||'').replace('-','.');
+const rvMeta=r=>[r.t?rtName(r.t):'',r.o,r.v?krw(r.v):'',ymD(r.ym)].filter(Boolean).map(esc).join(' · ');
+function urBlock(k){
+  const ur=S.rv.filter(r=>r.t===k&&r.v>0);
+  return `<div class="ur"><div class="urh"><h3>${t('urH')}</h3><button class="btn2" data-urt="${k}">${t('urBtn')}</button></div><p class="sub">${t('urSub')}</p>${ur.length?`<ul class="urw">${ur.map(r=>`<li><span><b>${esc(r.n)} ${rcTag(r)}</b><small>${[r.o,ymD(r.ym),t('rvLocalS')].filter(Boolean).map(esc).join(' · ')}</small></span><b class="num">${krw(r.v)}</b></li>`).join('')}</ul>`:''}</div>`;
+}
+function myBlock(){
+  if(!S.rv.length&&!S.myc.length)return '';
+  const lone=S.myc.filter(m=>!S.rv.some(r=>r.k==='my:'+m.id));
+  return `<div class="sv"><div class="svh"><h2>${t('rvMineH')} <span class="num">${S.rv.length}</span></h2><span class="sub">${t('rvLocalS')}</span></div><ul class="rws">${S.rv.map(r=>`<li class="rw"><div class="rn"><b>${esc(r.n)}${myTag(r.k)}${rcTag(r)}</b><span class="rt"><span class="st">${starS(r.r)}</span>${rvMeta(r)?' · '+rvMeta(r):''}</span>${r.x?`<p class="rx">${esc(r.x)}</p>`:''}</div><div class="ext"><button class="q" data-rvdel="${r.id}">${t('del')}</button></div></li>`).join('')}${lone.map(m=>`<li class="rw"><div class="rn"><b>${esc(m.n)}${myTag('my:')}</b><span>${esc(m.a)}</span></div><div class="ext"><button data-rvw="my:${m.id}">${t('rvWrite')}</button><button class="q" data-rcdel="${m.id}">${t('del')}</button></div></li>`).join('')}</ul></div>`;
+}
+function openRv(o){RV={step:o.ck?'write':'pick',q:'',ck:o.ck||null,n:o.n||'',a:o.a||'',tk:o.tk||'',direct:!!o.ck,d:{r:0}};renderRv();$('rvSheet').showModal()}
+function renderRvHits(){
+  const q=nz(RV.q.trim());
+  const rows=[...S.myc.filter(m=>!q||nz(m.n+m.a).includes(q)).map(m=>({k:'my:'+m.id,n:m.n,a:m.a})),...(q.length<2?[]:KC.rows.filter(r=>nz(r[0]+r[1]+r[2]).includes(q)).slice(0,30).map(r=>({k:ckOf(r),n:r[0],a:r[3]})))];
+  RV.hits=rows;
+  $('rvHits').innerHTML=(rows.length?`<div class="sv"><ul class="ix">${rows.map((r,i)=>`<li><button data-rvk="${i}"><span><b>${esc(r.n)}${myTag(r.k)}</b><span>${esc(r.a)}</span></span><span class="ixp"></span>${ico('chev')}</button></li>`).join('')}</ul></div>`:`<p class="none">${q.length<2?t('rvPickHint'):t('none')}</p>`)+`<div class="svf rvn"><span>${t('rvNoHit')}</span><button class="btn2" id="rvNew">${t('rcAdd')}</button></div>`;
+}
+function renderDup(){
+  const q=nz(RV.n.trim()),hit=q.length<2?[]:KC.rows.filter(r=>nz(r[0]).includes(q)).slice(0,3);
+  $('rcDup').innerHTML=hit.length?`<div class="sv"><p class="sub" style="margin:0">${t('rcDup')}</p><ul class="ix">${hit.map(r=>`<li><button data-dup="${esc(ckOf(r))}"><span><b>${esc(r[0])}</b><span>${esc(r[3])}</span></span><span class="ixp"></span>${ico('chev')}</button></li>`).join('')}</ul></div>`:'';
+}
+function renderRv(){
+  const B=$('rvBody');$('rvX').setAttribute('aria-label',t('close'));$('rvBack').setAttribute('aria-label',t('rvPickH'));
+  $('rvBack').hidden=RV.step==='pick'||RV.direct;
+  if(RV.step==='pick'){
+    $('rvT').textContent=t('rvPickH');
+    B.innerHTML=`<label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="rvQ" type="search" placeholder="${t('rvPickQ')}" aria-label="${t('rvPickQ')}" value="${esc(RV.q)}"></label><div id="rvHits"></div>`;
+    renderRvHits();return}
+  if(RV.step==='new'){
+    $('rvT').textContent=t('rcAdd');
+    B.innerHTML=`<label class="fld"><span>${t('rcName')}</span><input id="rcN" maxlength="40" autocomplete="off" value="${esc(RV.n)}"></label><div id="rcDup"></div><label class="fld"><span>${t('rcArea')}</span><input id="rcA" maxlength="80" autocomplete="off" value="${esc(RV.a)}"></label><p class="demo">${t('rvLocal')}</p><button class="btn1 wide" id="rcSave">${t('rcNext')}</button><p class="msg" id="rcMsg" role="status"></p>`;
+    renderDup();return}
+  $('rvT').textContent=RV.n;
+  const now=ymd(new Date()).slice(0,7);
+  B.innerHTML=`<p class="sub pkm" style="margin:0 4px">${esc(RV.a)} ${myTag(RV.ck)}</p>
+    <div class="fld"><span>${t('rcPhoto')}</span><label class="btn2 rcb"><input type="file" id="rvR" accept="image/*" hidden>${ico('cam')}${t('rcPick')}</label><p class="rcs" id="rvRs" role="status">${t('rcHint')}</p><div class="chips" id="rvRamt" role="group" aria-label="${t('rcAmt')}"></div></div>
+    <div class="fld"><span id="rvSL">${t('rvStar')}</span><div class="stars" role="group" aria-labelledby="rvSL">${[1,2,3,4,5].map(n=>`<button data-star="${n}" aria-pressed="${n<=RV.d.r}" aria-label="${n}">★</button>`).join('')}</div></div>
+    <label class="fld"><span>${t('rvTreat')}</span><select id="rvTk" aria-label="${t('rvTreat')}"><option value="">${t('rvNone')}</option>${Object.keys(RT).map(k=>`<option value="${k}" ${k===RV.tk?'selected':''}>${rtName(k)}</option>`).join('')}</select></label>
+    <label class="fld"><span>${t('rvOpt')}</span><input id="rvO" maxlength="30" autocomplete="off" placeholder="${t('rvOptPh')}"></label>
+    <label class="fld"><span>${t('rvMonth')}</span><input id="rvM" type="month" value="${now}" max="${now}"></label>
+    <label class="fld"><span>${t('rvText')}</span><textarea id="rvXt" maxlength="500" placeholder="${t('rvTextPh')}"></textarea></label>
+    <p class="demo">${t('rvLocal')}</p><button class="btn1 wide" id="rvSave">${t('rvSave')}</button><p class="msg" id="rvMsg" role="status"></p>`;
+  B.scrollTop=0;
+}
+$('rvBody').addEventListener('input',e=>{const el=e.target;if(el.id==='rvQ'){RV.q=el.value;renderRvHits()}else if(el.id==='rcN'){RV.n=el.value;renderDup()}else if(el.id==='rcA')RV.a=el.value});
+$('rvBody').addEventListener('change',e=>{if(e.target.id==='rvR'&&e.target.files[0])readReceipt(e.target.files[0])});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#rvOpen,#rvX,#rvBack,#rvNew,#rcSave,#rvSave,[data-ramt],[data-rvk],[data-rvw],[data-dup],[data-star],[data-urt],[data-rvdel],[data-rcdel]');if(!b)return;
+  const d=b.dataset,toWrite=(k,n,a)=>{Object.assign(RV,{ck:k,n,a,step:'write',d:{r:0},rc:null});renderRv()};
+  if(b.id==='rvOpen'){openRv({});return}
+  if(d.urt){openRv({tk:d.urt});return}
+  if(d.rvw){const k=d.rvw,m=k.startsWith('my:')?S.myc.find(x=>'my:'+x.id===k):null,r=m?null:KC.rows.find(r=>ckOf(r)===k);if(m)openRv({ck:k,n:m.n,a:m.a});else if(r)openRv({ck:k,n:r[0],a:r[3]});return}
+  if(b.id==='rvX'){$('rvSheet').close();return}
+  if(b.id==='rvBack'){RV.step='pick';renderRv();return}
+  if(b.id==='rvNew'){RV.step='new';RV.n=RV.q.trim();RV.a='';renderRv();$('rcN').focus();return}
+  if(d.rvk){const h=RV.hits[+d.rvk];toWrite(h.k,h.n,h.a);return}
+  if(d.dup){const r=KC.rows.find(r=>ckOf(r)===d.dup);if(r)toWrite(d.dup,r[0],r[3]);return}
+  if(d.ramt){if(RV.rc){RV.rc.v=+d.ramt;showReceipt()}return}
+  if(d.star){RV.d.r=+d.star;document.querySelectorAll('#rvBody [data-star]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.star<=RV.d.r));$('rvMsg').textContent='';return}
+  if(b.id==='rcSave'){const n=RV.n.trim(),a=RV.a.trim();if(n.length<2){$('rcMsg').textContent=t('rcNeed');return}
+    const m={id:S.uid++,n,a};S.myc.push(m);render();toWrite('my:'+m.id,n,a);return}
+  if(b.id==='rvSave'){if(!RV.d.r){$('rvMsg').textContent=t('rvNeed');return}
+    if(!RV.rc||!RV.rc.v){$('rvMsg').textContent=t('rcNeedR');return}
+    const v=RV.rc.v,ym=$('rvM').value;
+    S.rv.unshift({id:S.uid++,k:RV.ck,n:RV.n,a:RV.a,r:RV.d.r,t:$('rvTk').value,o:$('rvO').value.trim(),v,ym:/^\d{4}-\d\d$/.test(ym)?ym:'',x:$('rvXt').value.trim(),rc:RV.rc.nameOk?2:1,at:ymd(new Date())});
+    $('rvSheet').close();render();return}
+  if(d.rvdel)S.rv=S.rv.filter(r=>r.id!==+d.rvdel);
+  else if(d.rcdel)S.myc=S.myc.filter(m=>m.id!==+d.rcdel);
+  render();
+});
 
 /* ---------- compare ---------- */
 const provsFor=sid=>typeof sid==='number'?C.filter(c=>c.o.includes(sid)):BP.filter(b=>b.sv[sid]!=null);
@@ -1783,7 +2073,9 @@ function renderClinics(){
 function renderClList(){
   const q=nz(CL.q),g=x=>encodeURIComponent(x),A='target="_blank" rel="noopener"';
   const hit=KC.rows.filter(r=>(CL.gu==='all'||r[1]===CL.gu)&&(CL.f==='all'||(CL.f==='derm'?r[8]>=0:r[9]>=0))&&(!CL.sp||(CL.f==='ps'?r[9]>0:CL.f==='derm'?r[8]>0:r[8]>0||r[9]>0))&&(!q||nz(r[0]+r[1]+r[2]).includes(q)));
-  $('clRes').innerHTML=`<div class="sv"><div class="svh"><h2>${t('nFound',hit.length.toLocaleString('en-US'))}</h2><span class="sub">${t('noPrice')}</span></div><ul class="rws">${hit.slice(0,CL.n).map(r=>`<li class="rw"><div class="rn"><b>${esc(r[0])}${r[8]>0?`<span class="tagm">${t('spDn',r[8])}</span>`:''}${r[9]>0?`<span class="tagm">${t('spPn',r[9])}</span>`:''}</b><span>${esc(r[3])}</span><span>${[r[8]>=0?t('fDerm'):'',r[9]>=0?t('fPs'):'',esc(r[4])].filter(Boolean).join(' · ')}</span></div><div class="ext"><a href="https://map.naver.com/p/search/${g(r[0]+' '+r[2])}" ${A}>${t('nmap')}</a><a href="https://www.google.com/maps/search/?api=1&query=${g(r[0]+' '+r[3])}" ${A}>${t('gmap')}</a>${/^https?:\/\//.test(r[5])?`<a href="${esc(r[5])}" ${A}>${t('hp')}</a>`:''}</div></li>`).join('')}</ul>${hit.length>CL.n?`<div class="svf"><button class="btn2" id="clMore">${t('more')}</button></div>`:''}${hit.length?'':`<p class="none">${t('none')}</p>`}</div>`;
+  const RM=new Map();S.rv.forEach(r=>RM.set(r.k,[...(RM.get(r.k)||[]),r]));
+  const mine=r=>{const a=RM.get(ckOf(r));return a?`<span class="rt"><span class="st">★ ${(a.reduce((x,y)=>x+y.r,0)/a.length).toFixed(1)}</span> · ${t('rvMy',a.length)}</span>`:''};
+  $('clRes').innerHTML=myBlock()+`<div class="sv"><div class="svh"><h2>${t('nFound',hit.length.toLocaleString('en-US'))}</h2><span class="sub">${t('noPrice')}</span></div><ul class="rws">${hit.slice(0,CL.n).map(r=>`<li class="rw"><div class="rn"><b>${esc(r[0])}${r[8]>0?`<span class="tagm">${t('spDn',r[8])}</span>`:''}${r[9]>0?`<span class="tagm">${t('spPn',r[9])}</span>`:''}</b><span>${esc(r[3])}</span><span>${[r[8]>=0?t('fDerm'):'',r[9]>=0?t('fPs'):'',esc(r[4])].filter(Boolean).join(' · ')}</span>${mine(r)}</div><div class="ext"><button data-rvw="${esc(ckOf(r))}">${t('rvWrite')}</button><a href="https://map.naver.com/p/search/${g(r[0]+' '+r[2])}" ${A}>${t('nmap')}</a><a href="https://www.google.com/maps/search/?api=1&query=${g(r[0]+' '+r[3])}" ${A}>${t('gmap')}</a>${/^https?:\/\//.test(r[5])?`<a href="${esc(r[5])}" ${A}>${t('hp')}</a>`:''}</div></li>`).join('')}</ul>${hit.length>CL.n?`<div class="svf"><button class="btn2" id="clMore">${t('more')}</button></div>`:''}${hit.length?'':`<p class="none">${t('none')}</p>`}</div>`;
 }
 
 /* ---------- inquiries ---------- */
